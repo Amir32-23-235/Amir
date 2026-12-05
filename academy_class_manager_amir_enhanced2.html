@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدیریت کلاس‌ها | آکادمی من</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#172033;--muted:#758097;--line:#e6eaf2;--primary:#5267e8;--primary2:#7888ff;--soft:#eef0ff;--green:#14966c;--amber:#c78321;--red:#d34d61;--shadow:0 12px 35px #27345b0d;--r:18px}body.dark{--bg:#0e1422;--panel:#171f30;--ink:#e8edf8;--muted:#9aa7bf;--line:#2b3850;--soft:#252e49;--shadow:0 12px 35px #0005}body.dark .btn,body.dark .mini,body.dark .search,body.dark .modal,body.dark .session{background:#1b2639;color:var(--ink);border-color:var(--line)}body.dark .metric,body.dark .session-note,body.dark .syllabus,body.dark .field input,body.dark .field textarea,body.dark .field select,body.dark .x{background:#202b40;color:var(--ink);border-color:var(--line)}body.dark .tag{background:#28334a;color:#c5cee2}body.dark .session-viewed{background:#173d35!important;color:#8ce0c1!important;border-color:#27634f!important}body.dark .status.planned{background:#28334a;color:#bdc7dc}body.dark .status.progress{background:#493a22;color:#f3c779}body.dark .status.done{background:#173d35;color:#8ce0c1}body.dark .empty{border-color:#3a4861}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,system-ui,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+aside{background:#111a32;color:#eaf0ff;padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 24px;border-bottom:1px solid #ffffff18}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#7c8bff,#4b59d8);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 24px #6475ff55}
+.brand b{display:block;font-size:15px}.brand small{color:#9eabd0;font-size:10px;letter-spacing:1px}
+.side-label{font-size:10px;color:#8593ba;font-weight:800;margin:22px 9px 9px;letter-spacing:.7px}
+.navbtn{width:100%;border:0;background:transparent;color:#c5cee6;text-align:right;padding:11px 12px;border-radius:11px;display:flex;align-items:center;gap:10px;margin:3px 0;font-size:12px}
+.navbtn:hover,.navbtn.active{background:#ffffff13;color:white}.navbtn.active{box-shadow:inset -3px 0 #8793ff}
+.teacher-link{display:flex;align-items:center;gap:9px}.avatar{width:32px;height:32px;border-radius:10px;background:#ffffff1a;display:grid;place-items:center;font-weight:800;color:#cdd4ff}
+.side-foot{margin-top:30px;border-top:1px solid #ffffff18;padding:16px 8px;color:#9eabd0;font-size:10px;line-height:1.9}
+main{padding:28px 32px 60px;min-width:0;max-width:1600px;width:100%;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px;flex-wrap:wrap}
+.eyebrow{font-size:11px;color:var(--primary);font-weight:800}.top h1{font-size:25px;margin:4px 0 0;font-weight:900}.top p{margin:3px 0;color:var(--muted);font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 14px;border-radius:11px;font-size:11px;font-weight:700;box-shadow:0 2px 6px #17203308}
+.btn:hover{border-color:#b9c2ff;transform:translateY(-1px)}.btn.primary{background:var(--primary);border-color:var(--primary);color:white}.btn.soft{background:var(--soft);border-color:#dfe3ff;color:var(--primary)}.btn.danger{color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.stat{padding:17px 18px;display:flex;align-items:center;gap:13px}.stat-ico{width:42px;height:42px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:19px}.stat small{display:block;color:var(--muted);font-size:10px}.stat strong{font-size:21px;font-weight:900}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 13px}.section-head h2{font-size:16px;margin:0}.section-head p{font-size:10px;color:var(--muted);margin:3px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:13px}
+.class-card{padding:17px;transition:.2s;cursor:pointer}.class-card:hover{transform:translateY(-3px);border-color:#c5cbff;box-shadow:0 15px 34px #27345b12}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.subject-icon{width:42px;height:42px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:19px}
+.tag{font-size:9px;padding:4px 8px;border-radius:30px;background:#f1f3f8;color:#67728b;font-weight:700}
+.class-card h3{font-size:14px;margin:13px 0 3px}.teacher-name{font-size:11px;color:var(--muted)}
+.progress{height:6px;border-radius:10px;background:#edf0f6;overflow:hidden;margin:15px 0 8px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#7180f5,#4c5ee0);border-radius:10px}
+.card-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+.detail{display:none}.detail.show{display:block}.overview.hide{display:none}
+.back{border:0;background:transparent;color:var(--primary);font-weight:800;font-size:11px;padding:0;margin-bottom:14px}
+.detail-head{padding:22px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.detail-head h2{font-size:21px;margin:5px 0}.detail-head p{font-size:11px;color:var(--muted);margin:0}
+.detail-metrics{display:flex;gap:8px;flex-wrap:wrap}.metric{background:#f7f8fc;border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-width:105px}.metric small{display:block;color:var(--muted);font-size:9px}.metric b{font-size:14px}
+.detail-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr);gap:14px;align-items:start}
+.panel{padding:18px}.panel h3{font-size:13px;margin:0 0 14px}.session-list{display:grid;gap:8px}
+.session{border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;align-items:center;gap:11px;background:#fff}
+.session-n{width:35px;height:35px;border-radius:10px;background:var(--soft);color:var(--primary);display:grid;place-items:center;font-size:11px;font-weight:900;flex-shrink:0}
+.session-info{min-width:0;flex:1}.session-info b{font-size:11px;display:block}.session-info small{font-size:9px;color:var(--muted);display:block;margin-top:3px}.session-plan{font-size:10px;line-height:1.9;color:var(--muted);background:#f7f8fc;border-radius:9px;padding:7px 9px;margin-top:7px;white-space:pre-wrap}.advanced-fields{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:color-mix(in srgb,var(--panel) 90%,var(--soft))}.advanced-fields summary{cursor:pointer;font-size:11px;font-weight:800;color:var(--primary);list-style:none}.advanced-fields summary::-webkit-details-marker{display:none}.advanced-fields summary:after{content:'＋';float:left}.advanced-fields[open] summary:after{content:'−'}.advanced-inner{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}.advanced-inner .field.full{grid-column:1/-1}body.dark .session-plan{background:#202b40;color:#c0cbe0}
+.session-actions{display:flex;gap:5px;flex-wrap:wrap}.session-tools{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.session-note{font-size:10px;color:#65718a;background:#f7f8fc;border-radius:8px;padding:6px 8px;margin-top:6px;white-space:pre-wrap}.session-viewed{background:#e5f7f0!important;color:#12815e!important;border-color:#c5eadc!important}.marker-pill{font-size:12px;margin-inline-start:5px}.mini{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 8px;font-size:10px}.mini:hover{background:var(--soft)}
+.status{font-size:9px;border-radius:20px;padding:4px 8px;font-weight:800}.status.done{background:#e5f7f0;color:var(--green)}.status.planned{background:#f1f3f8;color:#758097}.status.progress{background:#fff4df;color:var(--amber)}
+.budget-line{display:flex;justify-content:space-between;font-size:10px;padding:9px 0;border-bottom:1px solid var(--line)}.budget-line:last-child{border:0}.budget-line span{color:var(--muted)}
+.syllabus{white-space:pre-wrap;font-size:11px;line-height:2;color:#59647a;background:#f8f9fc;padding:12px;border-radius:12px;min-height:65px}
+.teacher-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.teacher-card{padding:16px}.teacher-card h3{font-size:13px;margin:0 0 4px}.teacher-card p{font-size:10px;color:var(--muted);margin:0 0 12px}
+.empty{padding:35px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed #cfd5e2;border-radius:15px}
+.search{width:min(270px,100%);padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:white;font-size:11px}
+.modal-wrap{position:fixed;inset:0;background:#11182c99;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:15px;z-index:10}.modal-wrap.open{display:flex}
+.modal{background:white;border-radius:19px;width:min(650px,100%);max-height:92vh;overflow:auto;padding:22px;box-shadow:0 25px 80px #11182c44}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.modal-head h2{font-size:16px;margin:0}.x{border:0;background:#f1f3f8;border-radius:9px;width:31px;height:31px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:#68738a;font-weight:800}.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-size:11px;outline:none;background:#fff;color:var(--ink);width:100%}.field textarea{min-height:80px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#9ca8ff;box-shadow:0 0 0 3px #eef0ff}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.toast{position:fixed;bottom:20px;left:20px;background:#17213a;color:white;padding:11px 16px;border-radius:12px;font-size:11px;opacity:0;transform:translateY(12px);transition:.25s;z-index:30;pointer-events:none}.toast.show{opacity:1;transform:none}
+.mobile-menu{display:none}
+@media(max-width:950px){.app{grid-template-columns:1fr}aside{position:fixed;z-index:8;right:-285px;width:270px;transition:.25s}aside.open{right:0}.mobile-menu{display:inline-flex}main{padding:20px 15px 45px}.stats{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.top h1{font-size:20px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:17px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.session{align-items:flex-start}.session-actions{flex-direction:column}.detail-head{padding:16px}}
+@media print{aside,.top .actions,.back,.btn,.session-actions{display:none!important}.app{display:block}main{padding:0}.panel,.stat{box-shadow:none;break-inside:avoid}.detail-grid{grid-template-columns:1fr}.overview.hide{display:none}}
+
+/* ===== UI v5 ===== */
+body{font-size:14px;line-height:1.7}
+.navbtn{font-size:13px;padding:12px 13px}
+.side-label{font-size:11px}
+.brand b{font-size:16px}
+.side-badge{margin-inline-start:auto;font-style:normal;font-size:10px;background:#ffffff1f;color:#dbe1ff;border-radius:20px;padding:1px 8px}
+.teacher-link{border-radius:12px}.teacher-link .avatar{background:linear-gradient(135deg,#7c8bff,#4b59d8);color:#fff}
+.top h1{font-size:28px;letter-spacing:-.3px}.top p{font-size:13px}.eyebrow{font-size:12px}
+.btn{font-size:12.5px;padding:10px 16px;border-radius:12px;transition:.18s}
+.btn.primary{background:linear-gradient(135deg,#6577ff,#4b59d8);border:0;box-shadow:0 8px 20px #5267e844}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px #5267e855}
+.stats{gap:16px}
+.stat{padding:20px;position:relative;overflow:hidden;transition:.2s}.stat:hover{transform:translateY(-3px)}
+.stat strong{font-size:26px}.stat small{font-size:12px}
+.stat:nth-child(1) .stat-ico{background:#e7f0ff;color:#2f80ed}.stat:nth-child(2) .stat-ico{background:#fff0e6;color:#e8590c}
+.stat:nth-child(3) .stat-ico{background:#e5f7f0;color:#14966c}.stat:nth-child(4) .stat-ico{background:#f3e8ff;color:#9c36b5}
+.stat-ico{width:48px;height:48px;font-size:22px;font-weight:900}
+body.dark .stat-ico{filter:brightness(.9) saturate(1.1)}
+.section-head h2{font-size:18px}.section-head p{font-size:12px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.class-card{position:relative;overflow:hidden;padding:20px 20px 18px;border-radius:20px}
+.class-card:before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--accent,#5267e8),color-mix(in srgb,var(--accent,#5267e8) 55%,#fff))}
+.class-card:hover{border-color:var(--accent,#5267e8);box-shadow:0 18px 40px color-mix(in srgb,var(--accent,#5267e8) 22%,transparent)}
+.class-card .subject-icon{width:48px;height:48px;font-size:22px;background:color-mix(in srgb,var(--accent,#5267e8) 14%,var(--panel));color:var(--accent,#5267e8)}
+.class-card h3{font-size:16px;line-height:1.6;margin:15px 0 4px}
+.teacher-name{font-size:12.5px}
+.tag{font-size:11px;padding:4px 10px}
+.edit-name{width:30px;height:30px;padding:0;border-radius:9px;font-size:14px;color:var(--accent,#5267e8);opacity:.75}.edit-name:hover{opacity:1;background:var(--soft)}
+.progress{height:8px;margin:17px 0 9px;background:color-mix(in srgb,var(--accent,#5267e8) 12%,var(--line))}
+.progress span{background:linear-gradient(90deg,var(--accent,#5267e8),color-mix(in srgb,var(--accent,#5267e8) 60%,#fff))}
+.card-foot{font-size:12px}
+.detail-head{position:relative;overflow:hidden;padding:26px;border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent,#5267e8) 16%,var(--panel)),var(--panel) 70%);border-top:5px solid var(--accent,#5267e8)}
+.detail-head h2{font-size:25px;line-height:1.6}.detail-head p{font-size:13px}
+.rename-btn{font-size:11.5px;vertical-align:middle;margin-inline-start:6px;color:var(--accent,#5267e8);font-weight:700}
+.metric{padding:12px 16px;min-width:120px;border-radius:14px;text-align:center}.metric b{font-size:20px;color:var(--accent,#5267e8)}.metric small{font-size:11px}
+.back{font-size:13px}
+.panel h3{font-size:15px}
+.session-search{width:100%;margin-bottom:14px;font-size:13px;padding:11px 14px;border-radius:12px}
+.sess-group{margin-bottom:12px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--panel) 94%,var(--c,#5267e8))}
+.sess-group>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 15px;font-size:13.5px;background:color-mix(in srgb,var(--c,#5267e8) 10%,var(--panel));border-bottom:1px solid transparent}
+.sess-group[open]>summary{border-bottom-color:var(--line)}
+.sess-group>summary::-webkit-details-marker{display:none}
+.sess-group>summary:after{content:'⌄';margin-inline-start:auto;color:var(--muted);transition:.2s}.sess-group[open]>summary:after{transform:rotate(180deg)}
+.grp-dot{width:10px;height:10px;border-radius:50%;background:var(--c,#5267e8)}
+.grp-count,.grp-seen{font-size:11px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:2px 9px}
+.grp-body{display:grid;gap:9px;padding:11px}
+.session{border-radius:14px;padding:14px;transition:.15s}.session:hover{border-color:color-mix(in srgb,var(--c,#5267e8) 50%,var(--line));box-shadow:0 6px 18px #27345b10}
+.sess-group .session-n{background:color-mix(in srgb,var(--c,#5267e8) 14%,var(--panel));color:var(--c,#5267e8);width:40px;height:40px;font-size:13px}
+.session-info b{font-size:14px}.session-info small{font-size:11.5px;margin-top:5px}
+.cat-pill{display:inline!important;font-size:10.5px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);border-radius:20px;padding:2px 9px;margin-inline-end:4px}
+.session-plan{font-size:12px;line-height:2;border-inline-start:3px solid var(--c,#5267e8);border-radius:6px 10px 10px 6px}
+.session-note{font-size:12px}
+.mini{font-size:11.5px;padding:7px 10px;border-radius:9px}
+.status{font-size:10.5px;padding:5px 10px}
+.syllabus{font-size:12.5px}
+.budget-line{font-size:12px;padding:11px 0}
+.teacher-card{padding:20px;border-radius:20px}.teacher-card h3{font-size:16px}.teacher-card p{font-size:12px}
+.field label{font-size:12px}.field input,.field textarea,.field select{font-size:13px;padding:11px 12px}
+.modal{border-radius:22px}.modal-head h2{font-size:18px}
+.toast{font-size:13px}
+body.dark .sess-group{background:#141c2d}body.dark .sess-group>summary{background:color-mix(in srgb,var(--c,#5267e8) 18%,#171f30)}
+body.dark .grp-count,body.dark .grp-seen{background:#1b2639}
+body.dark .session-search{background:#1b2639;color:var(--ink)}
+body.dark .detail-head{background:linear-gradient(135deg,color-mix(in srgb,var(--accent,#5267e8) 22%,#171f30),#171f30 70%)}
+@media(max-width:520px){.top h1{font-size:22px}.grid{grid-template-columns:1fr}.detail-head h2{font-size:20px}.grp-seen{display:none}}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 28px;margin-bottom:18px;border-radius:24px;color:#fff;background:linear-gradient(135deg,#4b59d8,#7c8bff 55%,#a78bfa);box-shadow:0 18px 40px #5267e844;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#ffffff14;top:-90px;left:-60px}
+.hero-text{position:relative;z-index:1;min-width:0;flex:1}.hero-text small{opacity:.85;font-size:13px}.hero-text h2{margin:4px 0 6px;font-size:24px}.hero-text p{margin:0;font-size:13.5px;opacity:.92}
+.hero-bar{height:9px;border-radius:10px;background:#ffffff33;margin:16px 0 14px;overflow:hidden;max-width:460px}.hero-bar span{display:block;height:100%;border-radius:10px;background:#fff}
+.hero-btn{background:#ffffff26!important;color:#fff!important;border:1px solid #ffffff55!important;max-width:100%;white-space:normal;text-align:right}.hero-btn:hover{background:#ffffff3d!important}
+.hero-ring{position:relative;z-index:1;width:110px;height:110px;border-radius:50%;flex-shrink:0;display:grid;place-content:center;text-align:center;background:conic-gradient(#fff calc(var(--p)*1%),#ffffff30 0)}
+.hero-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#5c6be6}
+.hero-ring b,.hero-ring small{position:relative;z-index:1}.hero-ring b{font-size:24px}.hero-ring small{font-size:11px;opacity:.85}
+.tree-panel{padding:14px;display:grid;gap:10px}
+.tr{border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.tr>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:16px}
+.tr>summary::-webkit-details-marker{display:none}
+.tr>summary:before{content:'◂';color:var(--muted);font-size:12px;transition:.2s;width:12px}
+.tr[open]>summary:before{transform:rotate(-90deg)}
+.tr>summary:hover{background:var(--soft)}
+.tr-body{display:grid;gap:8px;padding:2px 12px 12px 12px;margin-inline-start:14px;border-inline-start:2px dashed var(--line)}
+.tr1>summary{background:var(--soft)}
+.tr-av{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#7c8bff,#4b59d8);color:#fff;display:grid;place-items:center;font-weight:800}
+.tr-ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:color-mix(in srgb,var(--accent,#5267e8) 14%,var(--panel));color:var(--accent,#5267e8)}
+.tr-name{display:flex;flex-direction:column;min-width:0;flex:1}.tr-name b{font-size:14px}.tr-name small{font-size:11.5px;color:var(--muted)}
+.tr-chip{font-size:11px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:2px 10px;white-space:nowrap}
+.tr-mini{width:70px;height:6px;border-radius:6px;background:color-mix(in srgb,var(--accent,#5267e8) 14%,var(--line));overflow:hidden;flex-shrink:0}.tr-mini i{display:block;height:100%;background:var(--accent,#5267e8)}
+.tr-go{font-size:11px;color:var(--accent,#5267e8);white-space:nowrap}
+.tr3{background:color-mix(in srgb,var(--panel) 94%,var(--c,#5267e8))}.tr3>summary{padding:9px 12px}.tr3>summary b{font-size:13px}.tr3>summary .tr-chip{margin-inline-start:auto}
+.tr-sessions{gap:2px;padding-bottom:8px}
+.tr-sess{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:10px;cursor:pointer;font-size:12.5px}.tr-sess:hover{background:var(--soft)}
+.tr-sess small{color:var(--muted);font-size:11px;margin-inline-start:auto;max-width:48%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-check{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;border:1px solid var(--line);color:var(--muted);flex-shrink:0}
+.tr-sess.seen .tr-check{background:#e5f7f0;color:var(--green);border-color:#c5eadc}.tr-sess.seen .tr-st{color:var(--muted)}
+body.dark .tr-sess.seen .tr-check{background:#173d35;border-color:#27634f}
+@media(max-width:700px){.hero{flex-direction:column-reverse;align-items:stretch;padding:20px}.hero-ring{align-self:center;width:92px;height:92px}.tr-mini,.tr-go,.tr-sess small{display:none}}
+
+
+/* Sidebar refinement + compact creator credit */
+.side-search-wrap{display:flex;align-items:center;gap:8px;margin:17px 3px 8px;padding:8px 10px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0b;color:#aebbe0}
+.side-search-wrap>span{font-size:18px}.side-search-wrap input{min-width:0;width:100%;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:11px}
+.side-search-wrap input::placeholder{color:#8795ba}.side-search-wrap kbd{font:10px Vazirmatn,sans-serif;color:#9eabd0;border:1px solid #ffffff24;border-radius:5px;padding:1px 5px;white-space:nowrap}
+.side-label{display:flex;align-items:center;justify-content:space-between}
+.side-total{font-size:10px;color:#aab7df;background:#ffffff12;padding:1px 8px;border-radius:20px}
+.navbtn{transition:background .18s,color .18s,transform .18s}.navbtn:hover{transform:translateX(-2px);background:#ffffff18}
+.navbtn.active{background:linear-gradient(90deg,#ffffff0b,#8793ff26);box-shadow:inset -3px 0 #9ba5ff,0 5px 16px #050b1b30}
+.side-quick{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 3px}
+.side-quick button{border:1px solid #ffffff20;border-radius:10px;background:#ffffff0c;color:#dbe2ff;padding:9px 5px;font:700 10px Vazirmatn,sans-serif;cursor:pointer;transition:.18s}
+.side-quick button:hover{background:#ffffff20;border-color:#8793ff}
+.side-creator{margin:18px 3px 4px;padding:12px 8px 10px;text-align:center;border-top:1px solid #ffffff20;color:#aebbe0;line-height:1.55}
+.side-creator-title{font-size:10px;color:#8795ba;margin-bottom:3px}
+.side-creator-name{font-size:12px;font-weight:800;color:#eef1ff;direction:ltr;white-space:nowrap}
+.side-creator a{display:inline-block;margin-top:3px;font-size:10px;color:#aeb8ff;text-decoration:none;direction:ltr}
+.side-creator a:hover{text-decoration:underline}
+.side-foot{margin-top:20px}.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#48d6a0;margin-inline-end:5px;box-shadow:0 0 0 4px #48d6a01b}
+.creator-credit{display:flex;align-items:center;justify-content:center;gap:9px;margin:38px auto 0;padding:9px 13px;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--panel) 90%,var(--soft));box-shadow:0 5px 18px #27345b08;color:var(--muted)}
+.credit-mark{width:24px;height:24px;display:grid;place-items:center;border-radius:8px;background:linear-gradient(135deg,#6577ff,#9a79ec);color:white;font-size:12px}
+.credit-copy{display:flex;flex-direction:column;line-height:1.35}.credit-copy small{font-size:8px;color:var(--muted)}.credit-copy b{font-size:10px;letter-spacing:.1px;color:var(--ink);font-weight:800}
+.creator-credit a{font-size:9px;color:var(--primary);text-decoration:none;border-inline-start:1px solid var(--line);padding-inline-start:9px;direction:ltr}
+.creator-credit a:hover{text-decoration:underline}
+@media(max-width:520px){.creator-credit{margin-top:25px;padding:8px 10px}.side-search-wrap{margin-top:13px}}
+
+/* ===== کادر تاریخ و ظاهر گرافیکی ===== */
+body{background:radial-gradient(900px 420px at 85% -80px,#5267e820,transparent 70%),radial-gradient(700px 380px at 0% 30%,#a78bfa14,transparent 70%),var(--bg);background-attachment:fixed}
+body.dark{background:radial-gradient(900px 420px at 85% -80px,#5267e82e,transparent 70%),radial-gradient(700px 380px at 0% 30%,#a78bfa1f,transparent 70%),var(--bg)}
+aside{background:linear-gradient(180deg,#141f3d 0%,#0f1830 55%,#0c1328 100%)}
+.navbtn{transition:.18s}.navbtn.active{background:linear-gradient(270deg,#7c8bff30,#ffffff0a);box-shadow:inset -3px 0 #8793ff,0 4px 14px #0003}
+.logo{background:linear-gradient(135deg,#8f9cff,#4b59d8 60%,#8b5cf6);box-shadow:0 8px 24px #6475ff66,inset 0 1px #fff5}
+.btn{border-radius:12px;transition:.18s}.btn:hover{box-shadow:0 6px 16px #5267e822}
+.btn.primary{background:linear-gradient(135deg,#6577f0,#4a5ad8);box-shadow:0 6px 16px #5267e844}
+.btn.soft{background:linear-gradient(135deg,#eef0ff,#e6e9ff)}
+.stat,.panel{box-shadow:0 1px 2px #1720330a,0 10px 28px #27345b0f}
+.stat{border-radius:20px;transition:.2s}.stat:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--sc,#5267e8),transparent)}
+.stat:hover{box-shadow:0 14px 34px #27345b1c}
+.stat:nth-child(1){--sc:#2f80ed}.stat:nth-child(2){--sc:#e8590c}.stat:nth-child(3){--sc:#14966c}.stat:nth-child(4){--sc:#9c36b5}
+.stat:nth-child(1) .stat-ico{background:linear-gradient(135deg,#dbe9ff,#c4dcff)}.stat:nth-child(2) .stat-ico{background:linear-gradient(135deg,#ffe8d6,#ffd5b8)}
+.stat:nth-child(3) .stat-ico{background:linear-gradient(135deg,#d8f5ea,#bdebd8)}.stat:nth-child(4) .stat-ico{background:linear-gradient(135deg,#f0e0ff,#e3c8fb)}
+.stat-ico{border-radius:15px;box-shadow:inset 0 1px #fff9}
+.class-card{position:relative;overflow:hidden;border-radius:20px}
+.class-card:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#7180f5,#a78bfa);opacity:.85}
+.class-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px #5267e826;border-color:#b9c2ff}
+.subject-icon{background:linear-gradient(135deg,#eef0ff,#dfe3ff);box-shadow:inset 0 1px #fff9;border-radius:14px}
+body.dark .subject-icon{background:linear-gradient(135deg,#2a3558,#232d4c)}
+.progress{height:8px}.progress span{background:linear-gradient(90deg,#7180f5,#8b5cf6);box-shadow:0 0 10px #7180f580}
+.tag{background:linear-gradient(135deg,#f3f5fb,#e9edf7)}
+.hero{border-radius:26px;background:radial-gradient(420px 260px at 8% 0%,#ffffff30,transparent 70%),radial-gradient(380px 300px at 100% 100%,#f0abfc55,transparent 70%),linear-gradient(135deg,#3f4fd0,#6677f5 52%,#9b7cf6);box-shadow:0 20px 44px #5267e855,inset 0 1px #ffffff55}
+.hero:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;border:30px solid #ffffff12;bottom:-80px;right:30%}
+.hero-text h2{font-size:26px;letter-spacing:-.3px;text-shadow:0 2px 12px #0002}
+.hero-chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.hero-chips span{background:#ffffff22;border:1px solid #ffffff3a;border-radius:30px;padding:5px 13px;font-size:12px;font-weight:700;backdrop-filter:blur(4px)}
+.hero-bar{background:#ffffff30;box-shadow:inset 0 1px 3px #0002}.hero-bar span{background:linear-gradient(90deg,#fff,#e0e7ff);box-shadow:0 0 12px #fff8}
+.hero-date{position:relative;z-index:1;flex-shrink:0;min-width:178px;padding:18px 22px;border-radius:22px;background:linear-gradient(160deg,#ffffff38,#ffffff14);border:1px solid #ffffff55;box-shadow:0 10px 28px #1a237e33,inset 0 1px #ffffff66;backdrop-filter:blur(8px);text-align:center;display:flex;flex-direction:column;gap:2px}
+.hd-wd{font-size:14px;font-weight:800;letter-spacing:.3px}.hd-day{font-size:46px;line-height:1.2;font-weight:900;text-shadow:0 3px 14px #0003}.hd-mon{font-size:13.5px;font-weight:700}
+.hd-g{font-size:11px;opacity:.82;margin-top:5px}.hd-time{margin-top:9px;font-size:13px;font-weight:800;background:#ffffff2e;border:1px solid #ffffff40;border-radius:30px;padding:4px 12px;align-self:center}
+.hero-ring{background:conic-gradient(#fff calc(var(--p)*1%),#ffffff30 0);box-shadow:0 0 24px #ffffff33}
+.hero-ring:before{background:#5062e0}body.dark .hero-ring:before{background:#4655d6}
+.session,.tr-sess{transition:.15s}.session:hover{box-shadow:0 8px 22px #27345b14;border-color:#c5cbff}
+.mini{transition:.15s;border-radius:9px}.mini:hover{border-color:#b9c2ff;background:var(--soft)}
+@media(max-width:1250px){.hero{flex-wrap:wrap}}
+@media(max-width:700px){.hero{flex-direction:column;align-items:stretch}.hero-date{min-width:0;order:-1}.hd-day{font-size:38px}.hero-ring{align-self:center}}
+
+/* ===== نمایه و مدیریت نمایش ===== */
+.side-profile{margin:16px 4px 4px;display:flex;flex-direction:column;gap:6px}.side-profile label{font-size:10px;color:#8593ba;font-weight:800}
+.side-profile select{background:#ffffff14;color:#eaf0ff;border:1px solid #ffffff22;border-radius:11px;padding:9px 10px;font-size:12px;font-weight:700}.side-profile select option{color:#172033}
+.vis-panel{padding:18px 20px;margin-bottom:16px}
+.vis-profiles{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vis-chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:30px;background:var(--panel);overflow:hidden}.vis-chip.on{border-color:var(--primary);background:linear-gradient(135deg,#eef0ff,#e3e7ff);box-shadow:0 4px 14px #5267e822}
+body.dark .vis-chip.on{background:#252e49}
+.vis-chip button{border:0;background:transparent;color:var(--ink);padding:8px 14px;font-size:12px;font-weight:800}.vis-chip .ic{padding:8px 8px;color:var(--muted)}.vis-chip .ic:hover{color:var(--primary)}
+.vis-sum{margin:14px 2px 10px;font-size:12px;color:var(--muted);line-height:2}.vis-sum b{color:var(--ink)}
+.vis-tools{display:flex;gap:8px;flex-wrap:wrap}.vis-tools .search{flex:1;min-width:180px}
+.vis-list{display:grid;gap:12px}
+.vis-t{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}.vis-t.off{opacity:.6}
+.vis-t>summary{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;list-style:none}.vis-t>summary::-webkit-details-marker{display:none}
+.vis-t>summary small{color:var(--muted);font-size:11px;flex:1}.vis-t .avatar{background:var(--soft);color:var(--primary)}
+.vis-cs{border-top:1px solid var(--line);padding:6px 10px 10px;display:grid;gap:2px}
+.vis-c{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:12px;font-size:12.5px;cursor:pointer}.vis-c:hover{background:var(--soft)}.vis-c.off{opacity:.55}.vis-c small{margin-inline-start:auto;color:var(--muted);font-size:10.5px}
+.sw{position:relative;display:inline-block;width:38px;height:22px;flex-shrink:0}.sw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.sw i{position:absolute;inset:0;border-radius:30px;background:#cfd6e6;transition:.2s}.sw i:before{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0003;transition:.2s}
+.sw input:checked+i{background:linear-gradient(135deg,#6577f0,#4a5ad8)}.sw input:checked+i:before{transform:translateX(-16px)}
+body.dark .sw i{background:#3a4861}
+
+/* ===== راهنما ===== */
+.help-btn{background:linear-gradient(135deg,#fff4d6,#ffe9a8)!important;border-color:#f3d37a!important;color:#8a5a00!important}
+body.dark .help-btn{background:#4a3c1c!important;border-color:#6b5420!important;color:#f3c779!important}
+.help-hero{padding:22px 24px;border-radius:22px;color:#fff;margin-bottom:16px;background:radial-gradient(380px 220px at 10% 0%,#ffffff30,transparent 70%),linear-gradient(135deg,#3f4fd0,#7c8bff 55%,#a78bfa);box-shadow:0 16px 36px #5267e844}
+.help-hero h2{margin:0 0 4px;font-size:22px}.help-hero p{margin:0 0 14px;font-size:13px;opacity:.92}
+.help-chips{display:flex;flex-wrap:wrap;gap:8px}.help-chips button{border:1px solid #ffffff55;background:#ffffff22;color:#fff;border-radius:30px;padding:6px 13px;font-size:12px;font-weight:700}.help-chips button:hover{background:#ffffff3d}
+.help-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;align-items:start}
+.help-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.help-card:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--hc)}
+.help-card summary{display:flex;align-items:center;gap:12px;padding:18px 16px 14px;cursor:pointer;list-style:none}.help-card summary::-webkit-details-marker{display:none}
+.help-ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:color-mix(in srgb,var(--hc) 15%,transparent);flex-shrink:0}
+.help-tt{flex:1;min-width:0}.help-tt b{display:block;font-size:14px}.help-tt small{color:var(--muted);font-size:11px}
+.help-arrow{color:var(--muted);transition:.2s;font-size:20px}.help-card[open] .help-arrow{transform:rotate(-90deg)}
+.help-card ol{margin:0;padding:0 16px 8px;list-style:none;counter-reset:h}
+.help-card li{counter-increment:h;position:relative;padding:7px 38px 7px 0;font-size:12.5px;line-height:1.9}
+.help-card li:before{content:counter(h);position:absolute;right:0;top:8px;width:24px;height:24px;border-radius:50%;background:var(--hc);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.help-card .btn{margin:6px 16px 16px}
+
+.vis-ta{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0;border-top:1px solid var(--line)}.vis-ta .mini.danger{color:var(--red)}
+.vis-t .vis-cs{border-top:0}
+.vis-c .vc-t{flex:1;min-width:0}.vis-c small{margin-inline-start:0}.vis-c .mini{padding:5px 9px;font-size:10.5px;opacity:.85}.vis-c .mini:hover{opacity:1}
+.vc-sel{display:grid;place-items:center;padding:4px;cursor:pointer}.vc-sel input{width:17px;height:17px;accent-color:var(--primary)}
+.vis-dups{background:linear-gradient(135deg,#fff7e0,#ffeec2);border:1px solid #f3d37a;border-radius:16px;padding:14px 16px;margin-bottom:14px;color:#7a5200;font-size:12.5px}
+body.dark .vis-dups{background:#3f3418;border-color:#6b5420;color:#f3c779}
+.vis-dup{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}
+.vis-movebar{position:sticky;bottom:14px;display:none;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding:12px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--primary);box-shadow:0 12px 34px #5267e840;z-index:4}.vis-movebar.show{display:flex}.vis-movebar b{flex:1;font-size:13px}
+
+/* ===== منوی موبایل و کادر سازنده ===== */
+.side-overlay{display:none}.side-close{display:none}
+@media(max-width:950px){
+ aside{height:100dvh;box-shadow:-18px 0 40px #0006;overscroll-behavior:contain;z-index:30}
+ .side-overlay{display:block;position:fixed;inset:0;z-index:20;background:#0a102499;backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.25s}
+ body.menu-open .side-overlay{opacity:1;pointer-events:auto}
+ body.menu-open{overflow:hidden}
+ .side-close{display:grid;place-items:center;position:absolute;top:14px;left:14px;width:34px;height:34px;border-radius:11px;border:1px solid #ffffff2a;background:#ffffff14;color:#eaf0ff;font-size:14px;z-index:2}
+ .side-close:active{background:#ffffff30}
+}
+.side-creator{position:relative;overflow:hidden;margin:20px 2px 6px;padding:14px;text-align:center;border:1px solid #ffffff26;border-radius:18px;background:linear-gradient(160deg,#ffffff1c,#ffffff08);box-shadow:inset 0 1px #ffffff2e,0 10px 26px #0004}
+.sc-glow{position:absolute;width:150px;height:150px;border-radius:50%;top:-80px;left:-50px;background:radial-gradient(circle,#8f9cff66,transparent 70%);pointer-events:none}
+.sc-top{position:relative;display:flex;align-items:center;gap:11px;text-align:right}
+.sc-avatar{flex-shrink:0;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:20px;font-weight:900;color:#fff;background:linear-gradient(135deg,#8f9cff,#6a5bf0 60%,#c084fc);box-shadow:0 8px 20px #6475ff66,inset 0 1px #fff6}
+.sc-info{min-width:0}.side-creator-title{font-size:10px;color:#9fb0dc;margin:0 0 3px}.sc-heart{color:#ff6b8b}
+.side-creator-name{font-size:13px;font-weight:800;color:#fff;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-link{position:relative;display:flex!important;align-items:center;justify-content:center;gap:7px;margin-top:12px!important;padding:8px 10px;border-radius:12px;font-size:11.5px!important;font-weight:800;color:#fff!important;text-decoration:none!important;direction:ltr;background:linear-gradient(135deg,#2aa7e6,#4b7bec);box-shadow:0 6px 16px #2aa7e655;transition:.18s}
+.sc-link:hover{transform:translateY(-1px);box-shadow:0 10px 22px #2aa7e670}.sc-link span{font-size:13px}
+</style></head>
+<body>
+<div class="app">
+<div class="side-overlay" id="sideOverlay"></div>
+<aside id="sidebar">
+ <button type="button" class="side-close" id="sideClose" aria-label="بستن منو">✕</button>
+ <div class="brand"><div class="logo">✦</div><div><b>آکادمی من</b><small>CLASS & TEACHER MANAGER</small></div></div>
+ <div class="side-profile"><label for="profileSel">👤 نمایه فعال</label><select id="profileSel"></select></div>
+ <div class="side-search-wrap"><span>⌕</span><input id="sideSearch" type="search" placeholder="جستجوی منو و معلم‌ها..." aria-label="جستجوی منو و معلم‌ها"><kbd>⌘ K</kbd></div>
+ <div class="side-label">فضای آموزشی</div>
+ <button class="navbtn active" data-view="home">⌂ <span>داشبورد</span></button>
+ <button class="navbtn" data-view="teachers">♙ <span>معلم‌ها</span></button>
+ <button class="navbtn" data-view="classes">▦ <span>کلاس‌ها و دوره‌ها</span></button>
+ <button class="navbtn" data-view="visibility">👁 <span>مدیریت نمایش</span></button>
+ <button class="navbtn" data-view="help">❓ <span>راهنما</span></button>
+ <div class="side-label side-teacher-label">معلم‌ها و دوره‌ها <span id="sideTeacherCount" class="side-total"></span></div><div id="sideTeachers"></div>
+ <div class="side-label">دسترسی سریع</div>
+ <div class="side-quick">
+  <button type="button" id="sideAddCourse">＋ افزودن دوره</button>
+  <button type="button" id="sideQuickCreate">⚡ ساخت سریع</button>
+  <button type="button" id="sidePaste">📋 افزودن با متن</button>
+ </div>
+ <div class="side-foot"><span class="live-dot"></span> اطلاعات روی همین مرورگر ذخیره می‌شود.<br>برای انتقال دستگاه از فایل پشتیبان استفاده کن.</div>
+ <div class="side-creator"><div class="sc-glow"></div><div class="sc-top"><span class="sc-avatar">A</span><div class="sc-info"><div class="side-creator-title">ساخته شده با <span class="sc-heart">♥</span> توسط</div><div class="side-creator-name">𝓐𝓶𝓲𝓻 𝓶𝓸𝓱𝓪𝓶𝓪𝓭(:</div></div></div><a class="sc-link" href="https://t.me/AMIRMm_47" target="_blank" rel="noopener noreferrer"><span>✈</span> @AMIRMm_47</a></div>
+</aside>
+<main>
+ <div class="top">
+  <div style="display:flex;align-items:center;gap:12px"><button class="btn mobile-menu" id="menu">☰</button><div><div class="eyebrow">مدیریت آموزشی شخصی</div><h1 id="pageTitle">داشبورد کلاس‌ها</h1><p id="pageDesc">نمای کلی معلم‌ها، دوره‌ها و وضعیت جلسات</p></div></div>
+  <div class="actions"><button class="btn help-btn" id="helpBtn">❓ راهنما</button><button class="btn" id="themeToggle">🌙 حالت تیره</button><button class="btn" id="printBtn">⎙ چاپ</button><button class="btn" id="exportBtn">↓ پشتیبان</button><button class="btn" id="importBtn">↑ بازیابی</button><input id="importFile" type="file" accept="application/json" hidden><button class="btn primary" id="addMain">＋ افزودن معلم</button></div>
+ </div>
+ <section class="overview" id="overview">
+  <div class="hero" id="hero"></div>
+  <div class="stats" id="stats"></div>
+  <div class="section-head"><div><h2>دوره‌های فعال</h2><p>برای مشاهده و مدیریت جلسات، روی هر دوره بزن</p></div><div class="actions"><button class="btn primary" id="pasteCourse">📋 افزودن با متن</button><button class="btn soft" id="addClass">＋ دوره جدید</button></div></div>
+  <div class="grid" id="classGrid"></div>
+  <div class="section-head"><div><h2>خلاصه شاخه‌ای دوره‌ها</h2><p>معلم ← دوره ← دسته جلسات ← جلسه؛ هر شاخه را می‌توانی باز و بسته کنی</p></div><div class="actions"><button class="btn" id="treeOpenAll">⊞ باز کردن همه</button><button class="btn" id="treeCloseAll">⊟ بستن همه</button><button class="btn soft" id="treeLevel1">⤒ فقط دوره‌ها</button></div></div>
+  <div class="panel tree-panel" id="tree"></div>
+ </section>
+ <section id="teachersView" style="display:none"><div class="section-head"><div><h2>فهرست معلم‌ها</h2><p>اطلاعات تماس، تخصص و دوره‌های هر معلم</p></div><div class="actions"><button class="btn" id="addTeacher">＋ افزودن معلم</button><button class="btn primary" id="quickCreate">⚡ ساخت سریع معلم و جلسات</button></div></div><div class="teacher-grid" id="teacherGrid"></div></section>
+ <section id="classesView" style="display:none"><div class="section-head"><div><h2>همه کلاس‌ها و دوره‌ها</h2><p>مدیریت مشخصات دوره و سرفصل‌ها</p></div><div class="actions"><input class="search" id="classSearch" placeholder="جستجوی درس یا معلم..."><button class="btn" id="pasteCourse2">📋 افزودن با متن</button><button class="btn primary" id="addClass2">＋ دوره جدید</button></div></div><div class="grid" id="allClasses"></div></section>
+ <section id="visibilityView" style="display:none"></section>
+<section id="helpView" style="display:none"></section>
+
+  <section class="detail" id="detailView">
+  <button class="back" id="backBtn">← بازگشت به داشبورد</button>
+  <div class="panel detail-head" id="detailHead"></div>
+  <div class="detail-grid">
+   <div class="panel"><div class="section-head" style="margin:0 0 12px"><div><h2>برنامه جلسات</h2><p>عنوان، مبحث، تاریخ و وضعیت هر جلسه</p></div><button class="btn primary" id="addSession">＋ جلسه</button></div><input class="search session-search" id="sessionSearch" placeholder="جستجو در جلسه‌ها (نام، مبحث، طرح درس)..."><div class="session-list" id="sessionList"></div></div>
+   <div style="display:grid;gap:14px">
+    <div class="panel"><h3>وضعیت مطالعه</h3><div id="budgetSummary"></div></div>
+    <div class="panel"><h3>سرفصل و برنامه آموزشی</h3><div class="syllabus" id="syllabusText"></div><div style="margin-top:10px"><button class="btn soft" id="editClass">ویرایش مشخصات دوره</button></div></div>
+    <div class="panel"><h3>مدیریت دوره</h3><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn" id="editTeacher">ویرایش معلم</button><button class="btn danger" id="deleteClass">حذف دوره</button></div></div>
+   </div>
+  </div>
+ </section>
+</main></div>
+<div class="modal-wrap" id="modalWrap"><div class="modal"><div class="modal-head"><h2 id="modalTitle">فرم</h2><button class="x" id="closeModal">✕</button></div><form id="modalForm"><div class="form-grid" id="formFields"></div><div class="modal-actions"><button type="button" class="btn" id="cancelModal">انصراف</button><button class="btn primary" type="submit">ذخیره اطلاعات</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const INITIAL = {"teachers":[{"id":"teacher_2","name":"پارسا فراهانی","phone":"","specialty":"شیمی","bio":""},{"id":"teacher_3","name":"امیر قضاتی","phone":"","specialty":"فیزیک","bio":""},{"id":"teacher_4","name":"معین کرمی","phone":"","specialty":"ریاضی","bio":""}],"classes":[{"id":"class_big_bang_ordinary","teacherId":"teacher_2","subject":"شیمی","title":"نکته و تست بیگ بنگ عادی","grade":"رشته مشترک","year":"۱۴۰۶","tuition":0,"description":"دوره نکته و تست بیگ بنگ عادی استاد پارسا فراهانی","syllabus":"جلسات پیش‌نیاز: موازنه واکنش\nجلسات اصلی: ۲۸ جلسه\nجلسات آفلاین: کل جزئیات","sessions":[{"id":"bbn_1","title":"موازنه واکنش","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"پیش‌نیاز","videoUrls":[],"handoutUrls":[],"homework":"","notes":""},{"id":"bbn_2","title":"جلسه 01","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه استوکیومتری: صفحه ۱ تا ۱۱"},{"id":"bbn_3","title":"جلسه 02","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه استوکیومتری: صفحه ۱۱ تا ۲۱"},{"id":"bbn_4","title":"جلسه 03","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه استوکیومتری: صفحه ۲۲ تا ۳۴"},{"id":"bbn_5","title":"جلسه 04","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه استوکیومتری: صفحه ۳۵ تا ۳۷\n- جزوه لوییس: صفحه ۱ تا ۶\n- آفلاین جلسه ۴:\n  جزوه استوکیومتری: صفحه ۳۸ تا ۴۲"},{"id":"bbn_6","title":"جلسه 05","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه آرایش، جدول، یون و ...: صفحه ۱ تا ۱۳"},{"id":"bbn_7","title":"جلسه 06","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه آرایش، جدول، یون و ...: صفحه ۱۳ تا ۲۵\n- آفلاین جلسه ۶:\n  جزوه آرایش، جدول، یون و ...: صفحه ۳۸ تا ۴۲"},{"id":"bbn_8","title":"جلسه 07","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه آرایش، جدول، یون و ...: صفحه ۲۶ تا ۳۷\n- جزوه یونی مولکولی: صفحه ۱ تا ۶\n- آفلاین جلسه ۷:\n  جزوه آرایش، جدول، یون و ...: صفحه ۴۳ تا ۴۶"},{"id":"bbn_9","title":"جلسه 08","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه یونی مولکولی: صفحه ۷ تا ۱۶\n- آفلاین جلسه ۸:\n  جزوه یونی مولکولی: صفحه ۳۹ تا ۴۰"},{"id":"bbn_10","title":"جلسه 09","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه یونی مولکولی: صفحه ۱۷ تا ۲۷\n- آفلاین جلسه ۹:\n  جزوه یونی مولکولی: صفحه ۲۸ تا ۲۹\n  جزوه یونی مولکولی: صفحه ۴۰ تا ۴۴"},{"id":"bbn_11","title":"جلسه 10","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه محلول: صفحه ۱ تا ۱۲"},{"id":"bbn_12","title":"جلسه 11","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه محلول:\n  صفحه ۱۳ تا ۲۲\n  صفحه ۲۹ تا ۳۰\n- آفلاین جلسه ۱۱ (پارت ۱):\n  جزوه محلول: صفحه ۲۳ تا ۲۵\n- آفلاین جلسه ۱۱ (پارت ۲):\n  جزوه محلول: صفحه ۲۶ تا ۲۹"},{"id":"bbn_13","title":"جلسه 12","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه محلول: صفحه ۳۱ تا ۳۸\n- جزوه شیمی آلی: صفحه ۱ تا ۶"},{"id":"bbn_14","title":"جلسه 13","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه شیمی آلی: صفحه ۷ تا ۱۹"},{"id":"bbn_15","title":"جلسه 14","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- آفلاین جلسه ۱۴:\n  جزوه شیمی آلی: صفحه ۶۰ تا ۶۲"},{"id":"bbn_16","title":"جلسه 15","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه شیمی آلی: صفحه ۳۸ تا ۴۶"},{"id":"bbn_17","title":"جلسه 16","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه شیمی آلی: صفحه ۴۶ تا ۵۹\n- آفلاین جلسه ۱۶:\n  جزوه شیمی آلی: صفحه ۶۳ تا ۶۹"},{"id":"bbn_18","title":"جلسه 17","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه کووالانسی، فلزی و ...: صفحه ۱ تا ۲۲\n- آفلاین جلسه ۱۷:\n  ویدیوهای آموزش محاسبه pH (پارت ۱ و ۲)"},{"id":"bbn_19","title":"جلسه 18","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه کووالانسی، فلزی و ...: صفحه ۲۳ تا ۴۰\n- آفلاین جلسه ۱۸:\n  جزوه کووالانسی، فلزی و ...: صفحه ۴۱ تا ۵۳"},{"id":"bbn_20","title":"جلسه 19","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه اسید و باز: صفحه ۱ تا ۶\n- آفلاین جلسه ۱۹:\n  ویدیوهای آموزش محاسبه pH (پارت ۱ و ۲)"},{"id":"bbn_21","title":"جلسه 20","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه اسید و باز: صفحه ۷ تا ۲۹"},{"id":"bbn_22","title":"جلسه 21","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه اسید و باز: صفحه ۳۰ تا ۳۶\n- جزوه الکتروشیمی: صفحه ۱ تا ۸\n- آفلاین جلسه ۲۱:\n  جزوه اسید و باز: صفحه ۳۷ تا ۴۶"},{"id":"bbn_23","title":"جلسه 22","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه الکتروشیمی: صفحه ۹ تا ۱۹"},{"id":"bbn_24","title":"جلسه 23","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه الکتروشیمی: صفحه ۲۰ تا ۳۳\n- آفلاین جلسه ۲۳:\n  جزوه الکتروشیمی: صفحه ۳۶ تا ۴۴"},{"id":"bbn_25","title":"جلسه 24","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه الکتروشیمی:\n  صفحه ۳۳ تا ۳۵\n  صفحه ۵۲ تا ۵۷\n- آفلاین جلسه ۲۴:\n  جزوه الکتروشیمی: صفحه ۴۵ تا ۵۰"},{"id":"bbn_26","title":"جلسه 25","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه الکتروشیمی: صفحه ۵۷ تا ۷۱\n- آفلاین جلسه ۲۵:\n  جزوه الکتروشیمی: صفحه ۷۲ تا ۷۵"},{"id":"bbn_27","title":"جلسه 26","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه ترمودینامیک: صفحه ۱ تا ۱۴\n- جزوه کووالانسی، فلزی و ...: صفحه ۱۴ و ۱۵"},{"id":"bbn_28","title":"جلسه 27","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- جزوه ترمودینامیک: صفحه ۱۴ تا ۲۱\n- جزوه انرژی فعالسازی و سینتیک: صفحه ۱ تا ۸\n- آفلاین جلسه ۲۷:\n  جزوه ترمودینامیک: صفحه ۲۲ تا ۳۰"},{"id":"bbn_29","title":"جلسه 28","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":""},{"id":"bbn_30","title":"کل جزئیات","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"آفلاین","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"آفلاین حفظیات | پارت ۱\n- آفلاین حفظیات (پارت ۱)\n- جزوه یونی مولکولی: صفحه ۴۶ تا ۴۹\n\nآفلاین حفظیات | پارت ۲\n- آفلاین حفظیات (پارت ۲)\n- جزوه حفظیات باقیمانده: صفحه ۱ تا ۵\n\nآفلاین حفظیات | پارت ۳\n- آفلاین حفظیات (پارت ۳)\n- جزوه حفظیات باقیمانده:\n  صفحه ۶ تا ۷\n  صفحه ۱۱ تا ۱۲\n\nآفلاین حفظیات | پارت ۴\n- آفلاین حفظیات (پارت ۴)\n- جزوه حفظیات باقیمانده:\n  صفحه ۱۳ تا ۱۶\n  صفحه ۱۹ تا ۲۱ (تا سؤال ۱۹)\n\nآفلاین حفظیات | پارت ۵\n- آفلاین حفظیات (پارت ۵)\n- جزوه حفظیات باقیمانده:\n  صفحه ۱۷ تا ۱۸\n  صفحه ۲۱ تا ۲۲\n\nآفلاین حفظیات | پارت ۶\n- آفلاین حفظیات (پارت ۶)\n- جزوه حفظیات باقیمانده: صفحه ۲۳ تا ۲۸\n\nآفلاین حفظیات | پارت ۷\n- آفلاین حفظیات (پارت ۷)\n- جزوه حفظیات باقیمانده: صفحه ۲۹ تا ۳۵\n\nآفلاین حفظیات | پارت ۸\n- آفلاین حفظیات (پارت ۸)\n- جزوه حفظیات باقیمانده: صفحه ۳۶ تا ۳۹\n\nآفلاین حفظیات | پارت ۹\n- آفلاین حفظیات (پارت ۹)\n- جزوه حفظیات باقیمانده: صفحه ۴۰ تا ۴۳\n\nآفلاین حفظیات | پارت ۱۰\n- آفلاین حفظیات (پارت ۱۰)\n- جزوه یونی مولکولی: صفحه ۳۰ تا ۴۵\n\nآفلاین حفظیات | پارت ۱۱\n- آفلاین حفظیات (پارت ۱۱)\n- جزوه حفظیات باقیمانده:\n  صفحه ۷ تا ۱۱\n  صفحه ۲۶ (تست‌های ۲۶ و ۲۷)"}]},{"id":"class_jahesh_beginner","teacherId":"teacher_3","subject":"فیزیک","title":"تیپ و تست مبتدی جهشینو","grade":"جامع مشترک","year":"۱۴۰۶","tuition":0,"description":"دوره تیپ و تست مبتدی جهشینو استاد امیر قضاتی","syllabus":"جلسات اصلی: ۱۲ جلسه (ویدئو + جزوه)\nجلسه 01: کار و انرژی\nجلسه 02: دما و گرما\nجلسه 03: فشار\nجلسه 04: مغناطیس\nجلسه 05: ساکن\nجلسه 06: نوسان\nجلسه 07: موج\nجلسه 08: حرکت\nجلسه 09: اتمی\nجلسه 10: دینامیک\nجلسه 11: مدار\nجلسه 12: مدار","sessions":[{"id":"jt_1","title":"جلسه 01","chapter":"کار و انرژی","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"کار و انرژی"},{"id":"jt_2","title":"جلسه 02","chapter":"دما و گرما","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"دما و گرما"},{"id":"jt_3","title":"جلسه 03","chapter":"فشار","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فشار"},{"id":"jt_4","title":"جلسه 04","chapter":"مغناطیس","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"مغناطیس"},{"id":"jt_5","title":"جلسه 05","chapter":"ساکن","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"ساکن"},{"id":"jt_6","title":"جلسه 06","chapter":"نوسان","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"نوسان"},{"id":"jt_7","title":"جلسه 07","chapter":"موج","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"موج"},{"id":"jt_8","title":"جلسه 08","chapter":"حرکت","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"حرکت"},{"id":"jt_9","title":"جلسه 09","chapter":"اتمی","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"اتمی"},{"id":"jt_10","title":"جلسه 10","chapter":"دینامیک","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"دینامیک"},{"id":"jt_11","title":"جلسه 11","chapter":"مدار","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"مدار"},{"id":"jt_12","title":"جلسه 12","chapter":"مدار","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"مدار"}]},{"id":"class_finito_alpha","teacherId":"teacher_4","subject":"ریاضی","title":"نکته تست فینیتو موسسه آلفا","grade":"جامع مشترک","year":"۱۴۰۶","tuition":0,"description":"دوره نکته و تست فینیتو موسسه آلفا استاد معین کرمی","syllabus":"جلسات پیش‌نیاز: ۳ جلسه\nجلسات اصلی: جلسه ۰۰ تا ۲۶\nتکالیف جت و IQ\nحل ویدئویی جت","sessions":[{"id":"fin_pre_1","title":"جلسه 01","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"پیش‌نیاز","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":""},{"id":"fin_pre_2","title":"جلسه 02","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"پیش‌نیاز","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":""},{"id":"fin_pre_3","title":"جلسه 03","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"پیش‌نیاز","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":""},{"id":"fin_main_0","title":"جلسه 00","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- معادله و نامعادله (صفحه ۴۹ تا ۵۷)"},{"id":"fin_main_1","title":"جلسه 01","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- معادله و نامعادله (صفحه ۵۷ تا ۷۰)"},{"id":"fin_main_2","title":"جلسه 02","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- معادله و نامعادله (صفحه ۷۱ تا ۸۳)"},{"id":"fin_main_3","title":"جلسه 03","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- پایان معادله و نامعادله + شروع جزءصحیح (صفحه ۸۴ تا ۹۵)"},{"id":"fin_main_4","title":"جلسه 04","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- پایان جزءصحیح و شروع نمایی و لگاریتمی (صفحه ۹۵ تا ۱۰۹)"},{"id":"fin_main_5","title":"جلسه 05","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- نمایی و لگاریتمی (صفحه ۱۱۰ تا ۱۱۷)"},{"id":"fin_main_6","title":"جلسه 06","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- پایان نمایی و لگاریتمی و شروع تابع (صفحه ۱۱۷ تا ۱۲۸)"},{"id":"fin_main_7","title":"جلسه 07","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- تابع (صفحه ۱۲۸ تا ۱۴۰)"},{"id":"fin_main_8","title":"جلسه 08","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- تابع (صفحه ۱۴۰ تا ۱۵۱)"},{"id":"fin_main_9","title":"جلسه 09","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- پایان تابع (صفحه ۱۵۱ تا ۱۵۳) و شروع مثلثات (صفحه ۱۵۸ تا ۱۶۸)"},{"id":"fin_main_10","title":"جلسه 10","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- مثلثات"},{"id":"fin_main_11","title":"جلسه 11","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- مثلثات"},{"id":"fin_main_12","title":"جلسه 12","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- مثلثات / حد"},{"id":"fin_main_13","title":"جلسه 13","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- حد"},{"id":"fin_main_14","title":"جلسه 14","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- حد و مشتق"},{"id":"fin_main_15","title":"جلسه 15","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- مشتق"},{"id":"fin_main_16","title":"جلسه 16","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- مشتق و کاربرد مشتق"},{"id":"fin_main_17","title":"جلسه 17","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- کاربرد مشتق"},{"id":"fin_main_18","title":"جلسه 18","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- دنباله حسابی و هندسی"},{"id":"fin_main_19","title":"جلسه 19","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- الگو و توان و اتحاد"},{"id":"fin_main_20","title":"جلسه 20","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- هندسه تحلیلی، دوازدهم"},{"id":"fin_main_21","title":"جلسه 21","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- مقاطع / آمار"},{"id":"fin_main_22","title":"جلسه 22","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- آمار"},{"id":"fin_main_23","title":"جلسه 23","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- تشابه و شمارش"},{"id":"fin_main_24","title":"جلسه 24","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- احتمال"},{"id":"fin_main_25","title":"جلسه 25","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- احتمال و مجموعه"},{"id":"fin_main_26","title":"جلسه 26","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"- احتمال (آخر)"},{"id":"fin_hw","title":"تکالیف جت و IQ","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"تکالیف","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":""},{"id":"fin_jet","title":"حل ویدئویی جت","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"حل ویدئویی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":""}]},{"id":"class_karami_final_jet","teacherId":"teacher_4","subject":"ریاضی","title":"نهایی و جت ریاضی","grade":"دوازدهم تجربی","year":"۱۴۰۵","tuition":0,"description":"دوره نهایی و جت ریاضی استاد معین کرمی - دوازدهم تجربی","syllabus":"جلسات اصلی: ۱۱ جلسه\nجلسه 10 و 11: شب امتحانی","sessions":[{"id":"kfj_1","title":"جلسه 01","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فصل اول"},{"id":"kfj_2","title":"جلسه 02","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فصل اول"},{"id":"kfj_3","title":"جلسه 03","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فصل اول و دوم"},{"id":"kfj_4","title":"جلسه 04","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فصل دوم و سوم"},{"id":"kfj_5","title":"جلسه 05","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فصل سوم و چهارم"},{"id":"kfj_6","title":"جلسه 06","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فصل چهارم"},{"id":"kfj_7","title":"جلسه 07","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فصل چهارم و پنجم"},{"id":"kfj_8","title":"جلسه 08","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فصل پنجم و ششم"},{"id":"kfj_9","title":"جلسه 09","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فصل ششم و هفتم (پایان)"},{"id":"kfj_10","title":"جلسه 10","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"شب امتحانی 1"},{"id":"kfj_11","title":"جلسه 11","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"شب امتحانی 2"}]},{"id":"class_farahani_final_1405","teacherId":"teacher_2","subject":"شیمی","title":"دوره نهایی ۱۴۰۵","grade":"دوازدهم","year":"۱۴۰۵","tuition":0,"description":"دوره نهایی ۱۴۰۵ دوازدهم استاد پارسا فراهانی","syllabus":"جلسات اصلی: ۱۲ جلسه\nجلسه 11: حل سوالات ترکیبی\nجلسه 12: حل سوالات نهایی پارسال","sessions":[{"id":"pff_1","title":"جلسه 01","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فصل اول دوازدهم"},{"id":"pff_2","title":"جلسه 02","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فصل اول دوازدهم"},{"id":"pff_3","title":"جلسه 03","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فصل اول دوازدهم"},{"id":"pff_4","title":"جلسه 04","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فصل دوم دوازدهم"},{"id":"pff_5","title":"جلسه 05","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فصل دوم دوازدهم"},{"id":"pff_6","title":"جلسه 06","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فصل دوم + سوم دوازدهم"},{"id":"pff_7","title":"جلسه 07","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فصل سوم دوازدهم"},{"id":"pff_8","title":"جلسه 08","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فصل سوم + چهارم دوازدهم"},{"id":"pff_9","title":"جلسه 09","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فصل چهار دوازدهم"},{"id":"pff_10","title":"جلسه 10","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"فصل چهار دوازدهم"},{"id":"pff_11","title":"جلسه 11","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"حل سوالات ترکیبی از همه فصول"},{"id":"pff_12","title":"جلسه 12","chapter":"","topics":"","date":"","duration":"","budget":0,"status":"planned","category":"اصلی","videoUrls":[],"handoutUrls":[],"homework":"","notes":"","lessonPlan":"حل سوالات نهایی پارسال در دو نوبت"}]}]};
+const KEY='academy_manager_v3';
+let db=loadDB(),FULL=null;
+function ensureBigBangCourse(){
+ const t=db.teachers.find(x=>x.id==='teacher_2');
+ if(t){t.name='پارسا فراهانی';t.specialty='شیمی';}
+ if(!db.classes.some(x=>x.id==='class_big_bang_ordinary')){
+  const base=INITIAL.classes.find(x=>x.id==='class_big_bang_ordinary');
+  if(base) db.classes.push(structuredClone(base));
+  localStorage.setItem(KEY,JSON.stringify(db));
+ }
+}
+function ensureJaheshCourse(){
+ let changed=false;
+ if(!db.teachers.some(x=>x.id==='teacher_3')){db.teachers.push(structuredClone(INITIAL.teachers.find(x=>x.id==='teacher_3')));changed=true}
+ if(!db.classes.some(x=>x.id==='class_jahesh_beginner')){db.classes.push(structuredClone(INITIAL.classes.find(x=>x.id==='class_jahesh_beginner')));changed=true}
+ if(changed)localStorage.setItem(KEY,JSON.stringify(db));
+}
+function ensureBigBangPlans(){
+ const base=INITIAL.classes.find(x=>x.id==='class_big_bang_ordinary');
+ const c=db.classes.find(x=>x.id==='class_big_bang_ordinary');
+ if(!base||!c)return;
+ let changed=false;
+ base.sessions.forEach(b=>{const s=c.sessions.find(x=>x.id===b.id);if(s&&b.lessonPlan&&!s.lessonPlan){s.lessonPlan=b.lessonPlan;changed=true}});
+ if(changed)localStorage.setItem(KEY,JSON.stringify(db));
+}
+function ensureFinitoCourse(){
+ let changed=false;
+ if(!db.teachers.some(x=>x.id==='teacher_4')){db.teachers.push(structuredClone(INITIAL.teachers.find(x=>x.id==='teacher_4')));changed=true}
+ if(!db.classes.some(x=>x.id==='class_finito_alpha')){db.classes.push(structuredClone(INITIAL.classes.find(x=>x.id==='class_finito_alpha')));changed=true}
+ if(changed)localStorage.setItem(KEY,JSON.stringify(db));
+}
+function ensureFinalCourses(){
+ let changed=false;
+ ['class_karami_final_jet','class_farahani_final_1405'].forEach(id=>{
+  const base=INITIAL.classes.find(x=>x.id===id);
+  if(base&&!db.classes.some(x=>x.id===id)){db.classes.push(structuredClone(base));changed=true}
+ });
+ ['teacher_2','teacher_4'].forEach(id=>{if(!db.teachers.some(x=>x.id===id)){db.teachers.push(structuredClone(INITIAL.teachers.find(x=>x.id===id)));changed=true}});
+ if(changed)localStorage.setItem(KEY,JSON.stringify(db));
+}
+ensureBigBangCourse();ensureJaheshCourse();ensureBigBangPlans();ensureFinitoCourse();ensureFinalCourses();
+/* ===== نمایه‌ها و مدیریت نمایش ===== */
+function ensureProfiles(){
+ FULL.profiles=Array.isArray(FULL.profiles)?FULL.profiles:[];
+ FULL.knownIds=Array.isArray(FULL.knownIds)?FULL.knownIds:[];
+ if(!FULL.profiles.length)FULL.profiles.push({id:'p_main',name:'نمایه اصلی',teacherIds:[],courseIds:[]});
+ FULL.profiles.forEach(p=>{p.teacherIds=p.teacherIds||[];p.courseIds=p.courseIds||[]});
+ const first=FULL.profiles[0],known=new Set(FULL.knownIds);
+ FULL.teachers.forEach(t=>{if(!known.has(t.id)){first.teacherIds.push(t.id);FULL.knownIds.push(t.id)}});
+ FULL.classes.forEach(c=>{if(!known.has(c.id)){first.courseIds.push(c.id);FULL.knownIds.push(c.id)}});
+ if(!FULL.profiles.some(p=>p.id===FULL.activeProfile))FULL.activeProfile=first.id;
+ localStorage.setItem(KEY,JSON.stringify(FULL));
+}
+function actP(){return FULL.profiles.find(p=>p.id===FULL.activeProfile)||FULL.profiles[0]}
+function visT(t){return actP().teacherIds.includes(t.id)}
+function visC(c){const p=actP();return p.courseIds.includes(c.id)&&p.teacherIds.includes(c.teacherId)}
+function makeView(){return {get teachers(){return FULL.teachers.filter(visT)},get classes(){return FULL.classes.filter(visC)},set teachers(v){},set classes(v){}}}
+function addT(t){FULL.teachers.push(t);FULL.knownIds.push(t.id);const p=actP();if(!p.teacherIds.includes(t.id))p.teacherIds.push(t.id)}
+function addC(c){FULL.classes.push(c);FULL.knownIds.push(c.id);const p=actP();if(!p.courseIds.includes(c.id))p.courseIds.push(c.id);if(!p.teacherIds.includes(c.teacherId))p.teacherIds.push(c.teacherId)}
+function normalizeFull(d){FULL=d;ensureProfiles();return FULL}
+function toggleIn(arr,id,on){const i=arr.indexOf(id);if(on&&i<0)arr.push(id);if(!on&&i>=0)arr.splice(i,1)}
+function switchProfile(id){FULL.activeProfile=id;currentClass=null;persist();showView(document.querySelector('[data-view].active')?.dataset.view||'home')}
+function profileNewForm(){
+ modal('نمایه جدید',field('نام نمایه (مثلاً نام خودت)','name','')+`<div class="field"><label>شروع با</label><select name="start"><option value="copy">کپی از نمایه فعال</option><option value="all">همه معلم‌ها و دوره‌ها</option><option value="empty">خالی (بعداً خودم انتخاب می‌کنم)</option></select></div>`,d=>{
+  if(!d.name.trim())return toast('نام نمایه را وارد کن');
+  const cur=actP(),p={id:'p_'+Date.now(),name:d.name.trim(),teacherIds:[],courseIds:[]};
+  if(d.start==='copy'){p.teacherIds=[...cur.teacherIds];p.courseIds=[...cur.courseIds]}
+  if(d.start==='all'){p.teacherIds=FULL.teachers.map(t=>t.id);p.courseIds=FULL.classes.map(c=>c.id)}
+  FULL.profiles.push(p);FULL.activeProfile=p.id;currentClass=null;persist();toast('نمایه «'+p.name+'» ساخته شد')})}
+function profileRenameForm(id){const p=FULL.profiles.find(x=>x.id===id);modal('تغییر نام نمایه',field('نام نمایه','name',p.name),d=>{if(!d.name.trim())return toast('نام را وارد کن');p.name=d.name.trim();persist()})}
+function profileDeleteForm(id){if(FULL.profiles.length<2)return toast('حداقل یک نمایه باید بماند');const p=FULL.profiles.find(x=>x.id===id);
+ modal('حذف نمایه',`<div class="field full" style="line-height:2">نمایه «${esc(p.name)}» حذف شود؟<br><small style="color:var(--muted)">فقط همین نمایه پاک می‌شود؛ معلم‌ها، دوره‌ها و جلسه‌ها دست‌نخورده می‌مانند.</small></div>`,()=>{
+  FULL.profiles=FULL.profiles.filter(x=>x.id!==id);if(FULL.activeProfile===id)FULL.activeProfile=FULL.profiles[0].id;currentClass=null;persist();showView('visibility');toast('نمایه حذف شد')})}
+function renderProfileSel(){const sel=document.getElementById('profileSel');if(!sel||!FULL)return;sel.innerHTML=FULL.profiles.map(p=>`<option value="${p.id}" ${p.id===FULL.activeProfile?'selected':''}>${esc(p.name)}</option>`).join('');sel.onchange=()=>switchProfile(sel.value)}
+let visQuery='',selC=new Set(),lastSnap=null;
+function snap(){lastSnap={teachers:structuredClone(FULL.teachers),map:FULL.classes.map(c=>[c.id,c.teacherId]),profiles:structuredClone(FULL.profiles),known:[...FULL.knownIds]}}
+function undoLast(){if(!lastSnap)return;FULL.teachers=lastSnap.teachers;lastSnap.map.forEach(([id,tid])=>{const c=FULL.classes.find(x=>x.id===id);if(c)c.teacherId=tid});FULL.profiles=lastSnap.profiles;FULL.knownIds=lastSnap.known;lastSnap=null;selC.clear();currentClass=null;persist();toast('آخرین تغییر برگردانده شد')}
+function fillProfiles(courseIds,tid){FULL.profiles.forEach(p=>{if(courseIds.some(id=>p.courseIds.includes(id))&&!p.teacherIds.includes(tid))p.teacherIds.push(tid)})}
+function moveCourses(ids,dstId){snap();ids.forEach(id=>{const c=FULL.classes.find(x=>x.id===id);if(c)c.teacherId=dstId});fillProfiles(ids,dstId);selC.clear();currentClass=null;persist();toast(fa(ids.length)+' دوره منتقل شد — با «↶ بازگردانی» می‌توانی برگردانی')}
+function mergeTeachers(src,dst){if(src===dst)return;snap();const s=FULL.teachers.find(t=>t.id===src),d=FULL.teachers.find(t=>t.id===dst);if(!s||!d)return;
+ let n=0;FULL.classes.forEach(c=>{if(c.teacherId===src){c.teacherId=dst;n++}});
+ FULL.profiles.forEach(p=>{if(p.teacherIds.includes(src)&&!p.teacherIds.includes(dst))p.teacherIds.push(dst);p.teacherIds=p.teacherIds.filter(x=>x!==src)});
+ ['phone','bio','specialty'].forEach(k=>{if(!d[k]&&s[k])d[k]=s[k]});
+ FULL.teachers=FULL.teachers.filter(t=>t.id!==src);currentClass=null;persist();toast('«'+s.name+'» در «'+d.name+'» ادغام شد ('+fa(n)+' دوره)')}
+function teacherOptions(except,sel){return FULL.teachers.filter(t=>t.id!==except).map(t=>`<option value="${t.id}" ${t.id===sel?'selected':''}>${esc(t.name)} (${fa(FULL.classes.filter(c=>c.teacherId===t.id).length)} دوره)</option>`).join('')}
+function renameTeacherForm(id){
+ const t=FULL.teachers.find(x=>x.id===id);
+ modal('تغییر نام معلم',field('نام معلم','name',t.name)+field('تخصص / درس','specialty',t.specialty||'')+`<div class="field full" style="font-size:11px;color:var(--muted);line-height:2">اگر نام جدید با معلم دیگری یکی باشد، پیشنهاد ادغام می‌دهم و دوره‌ها در یک دسته می‌روند.</div>`,d=>{
+  const nm=(d.name||'').trim();if(!nm)return toast('نام را وارد کن');
+  const dup=FULL.teachers.find(x=>x.id!==id&&nameKey(x.name)===nameKey(nm));
+  if(dup){return setTimeout(()=>modal('نام تکراری',`<div class="field full" style="line-height:2.1">معلمی با نام «<b>${esc(dup.name)}</b>» از قبل هست (${fa(FULL.classes.filter(c=>c.teacherId===dup.id).length)} دوره).<br>«ادغام» یعنی دوره‌های «${esc(t.name)}» هم به او منتقل شوند و فقط یک معلم بماند.</div>`,()=>{t.name=nm;if(d.specialty.trim())t.specialty=d.specialty.trim();mergeTeachers(id,dup.id)}),50)}
+  snap();t.name=nm;if(d.specialty.trim())t.specialty=d.specialty.trim();persist();toast('نام معلم تغییر کرد')})}
+function mergeForm(src){
+ const s=FULL.teachers.find(t=>t.id===src);if(FULL.teachers.length<2)return toast('معلم دیگری برای ادغام نیست');
+ modal('ادغام «'+s.name+'» در معلم دیگر',`<div class="field full"><label>همه دوره‌های «${esc(s.name)}» به این معلم بروند:</label><select name="dst">${teacherOptions(src)}</select></div><div class="field full" style="font-size:11px;color:var(--muted);line-height:2">پس از ادغام، «${esc(s.name)}» حذف می‌شود ولی هیچ دوره و جلسه‌ای پاک نمی‌شود. اگر پشیمان شدی دکمه «↶ بازگردانی» هست.</div>`,d=>mergeTeachers(src,d.dst))}
+function moveForm(ids){
+ if(!ids.length)return toast('اول دوره‌ها را انتخاب کن');
+ const cs=ids.map(id=>FULL.classes.find(c=>c.id===id)).filter(Boolean),cur=cs.every(c=>c.teacherId===cs[0].teacherId)?cs[0].teacherId:'';
+ modal('انتقال '+fa(cs.length)+' دوره',`<div class="field full" style="line-height:2;font-size:12px">${cs.slice(0,6).map(c=>'• '+esc(c.title)).join('<br>')}${cs.length>6?'<br>و '+fa(cs.length-6)+' دوره دیگر…':''}</div><div class="field full"><label>انتقال به معلم</label><select name="dst"><option value="">— انتخاب کن —</option>${teacherOptions('',cur)}</select></div>`+field('یا نام معلم جدید (اگر نبود، ساخته می‌شود)','newName','')+field('تخصص معلم جدید','spec',cs[0]?.subject||''),d=>{
+  let dst=d.dst;const nn=(d.newName||'').trim();
+  if(nn){let t=FULL.teachers.find(x=>nameKey(x.name)===nameKey(nn));if(!t){t={id:'t_'+Date.now(),name:nn,specialty:(d.spec||'').trim(),phone:'',bio:''};FULL.teachers.push(t);FULL.knownIds.push(t.id)}dst=t.id}
+  if(!dst)return toast('معلم مقصد را انتخاب کن');
+  moveCourses(ids,dst)})}
+function deleteEmptyTeacher(id){const t=FULL.teachers.find(x=>x.id===id);if(FULL.classes.some(c=>c.teacherId===id))return toast('این معلم هنوز دوره دارد');
+ modal('حذف معلم بدون دوره',`<div class="field full" style="line-height:2">معلم «${esc(t.name)}» دوره‌ای ندارد؛ حذف شود؟</div>`,()=>{snap();FULL.teachers=FULL.teachers.filter(x=>x.id!==id);FULL.profiles.forEach(p=>p.teacherIds=p.teacherIds.filter(x=>x!==id));persist();toast('معلم حذف شد')})}
+function renderVisibility(){
+ const box=document.getElementById('visibilityView');if(!box||!FULL)return;
+ const p=actP(),q=normFa(visQuery).toLowerCase();
+ FULL.classes.forEach(c=>{});[...selC].forEach(id=>{if(!FULL.classes.some(c=>c.id===id))selC.delete(id)});
+ const visTn=FULL.teachers.filter(t=>p.teacherIds.includes(t.id)).length,visCn=FULL.classes.filter(visC).length;
+ const groups={};FULL.teachers.forEach(t=>{(groups[nameKey(t.name)]=groups[nameKey(t.name)]||[]).push(t)});
+ const dups=Object.values(groups).filter(g=>g.length>1);
+ const dupHTML=dups.length?`<div class="vis-dups"><b>⚠ نام تکراری پیدا شد</b>${dups.map(g=>{const cnt=t=>FULL.classes.filter(c=>c.teacherId===t.id).length,main=[...g].sort((a,b)=>cnt(b)-cnt(a))[0];return `<div class="vis-dup"><span>${g.map(t=>esc(t.name)+' ('+fa(cnt(t))+')').join(' ، ')}</span><button type="button" class="btn soft" data-dmerge="${g.map(t=>t.id).join(',')}" data-dmain="${main.id}">ادغام همه در «${esc(main.name)}»</button></div>`}).join('')}</div>`:'';
+ const rows=FULL.teachers.map(t=>{
+  const cs=FULL.classes.filter(c=>c.teacherId===t.id);
+  const match=!q||normFa(t.name+' '+(t.specialty||'')).toLowerCase().includes(q)||cs.some(c=>normFa(c.title+' '+c.subject).toLowerCase().includes(q));
+  if(!match)return '';
+  const tOn=p.teacherIds.includes(t.id),onN=cs.filter(c=>p.courseIds.includes(c.id)).length;
+  return `<details class="vis-t ${tOn?'':'off'}" open><summary><label class="sw"><input type="checkbox" data-vt="${t.id}" ${tOn?'checked':''}><i></i></label><span class="avatar">${esc((t.name||'?').slice(0,1))}</span><b>${esc(t.name)}</b><small>${esc(t.specialty||'')}</small><em class="side-badge">${fa(onN)}/${fa(cs.length)} دوره</em></summary>
+  <div class="vis-ta"><button type="button" class="mini" data-trn="${t.id}">✎ تغییر نام</button><button type="button" class="mini" data-tmerge="${t.id}">⇄ ادغام در معلم دیگر</button>${cs.length?`<button type="button" class="mini" data-tselall="${t.id}">☑ انتخاب همه دوره‌ها</button>`:`<button type="button" class="mini danger" data-tdelempty="${t.id}">🗑 حذف (بدون دوره)</button>`}</div>
+  <div class="vis-cs">${cs.map(c=>{const cOn=p.courseIds.includes(c.id);return `<div class="vis-c ${cOn&&tOn?'':'off'}"><label class="sw" title="نمایش در این نمایه"><input type="checkbox" data-vc="${c.id}" ${cOn?'checked':''}><i></i></label><span class="vc-t">${esc(c.title)}</span><small>${esc(c.grade||'')} · ${fa(c.sessions.length)} جلسه</small><button type="button" class="mini" data-cmove="${c.id}" title="انتقال به معلم دیگر">⇄ انتقال</button><label class="vc-sel" title="انتخاب برای انتقال گروهی"><input type="checkbox" data-vsel="${c.id}" ${selC.has(c.id)?'checked':''}></label></div>`}).join('')||'<div class="empty">دوره‌ای ندارد.</div>'}</div></details>`}).join('');
+ box.innerHTML=`<div class="section-head"><div><h2>مدیریت نمایش و نمایه‌ها</h2><p>هر نمایه فهرست خودش از معلم‌ها و دوره‌ها را دارد. موردهای خاموش از منو، داشبورد و همه آمارها بیرون می‌روند، ولی حذف نمی‌شوند. دوره‌ها را هم می‌توانی بین معلم‌ها جابه‌جا کنی.</p></div></div>
+ <div class="panel vis-panel"><div class="vis-profiles">${FULL.profiles.map(x=>`<span class="vis-chip ${x.id===p.id?'on':''}"><button type="button" data-prof="${x.id}">👤 ${esc(x.name)}</button>${x.id===p.id?`<button type="button" class="ic" data-pren="${x.id}" title="تغییر نام">✎</button><button type="button" class="ic" data-pdel="${x.id}" title="حذف نمایه">🗑</button>`:''}</span>`).join('')}<button type="button" class="btn soft" id="profNew">＋ نمایه جدید</button></div>
+ <div class="vis-sum">نمایه فعال: <b>${esc(p.name)}</b> — ${fa(visTn)} معلم و ${fa(visCn)} دوره قابل مشاهده، ${fa(FULL.teachers.length-visTn)} معلم و ${fa(FULL.classes.length-visCn)} دوره مخفی</div>
+ <div class="vis-tools"><input class="search" id="visSearch" placeholder="جستجوی معلم یا دوره..." value="${esc(visQuery)}"><button class="btn" id="visAll">✓ نمایش همه</button><button class="btn" id="visNone">⊘ مخفی کردن همه</button>${lastSnap?'<button class="btn soft" id="visUndo">↶ بازگردانی آخرین تغییر</button>':''}</div></div>
+ ${dupHTML}
+ <div class="vis-list">${rows||'<div class="empty">موردی پیدا نشد.</div>'}</div>
+ <div class="vis-movebar ${selC.size?'show':''}"><b>${fa(selC.size)} دوره انتخاب شد</b><button type="button" class="btn primary" id="selMove">⇄ انتقال به معلم…</button><button type="button" class="btn" id="selClear">لغو انتخاب</button></div>`;
+ box.querySelectorAll('[data-prof]').forEach(b=>b.onclick=()=>switchProfile(b.dataset.prof));
+ box.querySelectorAll('[data-pren]').forEach(b=>b.onclick=()=>profileRenameForm(b.dataset.pren));
+ box.querySelectorAll('[data-pdel]').forEach(b=>b.onclick=()=>profileDeleteForm(b.dataset.pdel));
+ document.getElementById('profNew').onclick=profileNewForm;
+ box.querySelectorAll('[data-vt]').forEach(i=>i.onchange=()=>{const id=i.dataset.vt;toggleIn(p.teacherIds,id,i.checked);
+  if(i.checked){const cs=FULL.classes.filter(c=>c.teacherId===id);if(!cs.some(c=>p.courseIds.includes(c.id)))cs.forEach(c=>p.courseIds.push(c.id))}
+  currentClass=null;persist()});
+ box.querySelectorAll('[data-vc]').forEach(i=>i.onchange=()=>{const id=i.dataset.vc,c=FULL.classes.find(x=>x.id===id);toggleIn(p.courseIds,id,i.checked);
+  if(i.checked&&c&&!p.teacherIds.includes(c.teacherId))p.teacherIds.push(c.teacherId);if(currentClass===id)currentClass=null;persist()});
+ box.querySelectorAll('[data-vsel]').forEach(i=>i.onchange=()=>{i.checked?selC.add(i.dataset.vsel):selC.delete(i.dataset.vsel);const m=box.querySelector('.vis-movebar');m.classList.toggle('show',selC.size>0);m.querySelector('b').textContent=fa(selC.size)+' دوره انتخاب شد'});
+ box.querySelectorAll('[data-cmove]').forEach(b=>b.onclick=()=>moveForm([b.dataset.cmove]));
+ box.querySelectorAll('[data-trn]').forEach(b=>b.onclick=()=>renameTeacherForm(b.dataset.trn));
+ box.querySelectorAll('[data-tmerge]').forEach(b=>b.onclick=()=>mergeForm(b.dataset.tmerge));
+ box.querySelectorAll('[data-tdelempty]').forEach(b=>b.onclick=()=>deleteEmptyTeacher(b.dataset.tdelempty));
+ box.querySelectorAll('[data-tselall]').forEach(b=>b.onclick=()=>{FULL.classes.filter(c=>c.teacherId===b.dataset.tselall).forEach(c=>selC.add(c.id));renderVisibility()});
+ box.querySelectorAll('[data-dmerge]').forEach(b=>b.onclick=()=>{const main=b.dataset.dmain;b.dataset.dmerge.split(',').filter(x=>x!==main).forEach(x=>mergeTeachers(x,main))});
+ document.getElementById('selMove').onclick=()=>moveForm([...selC]);
+ document.getElementById('selClear').onclick=()=>{selC.clear();renderVisibility()};
+ const un=document.getElementById('visUndo');if(un)un.onclick=undoLast;
+ document.getElementById('visAll').onclick=()=>{p.teacherIds=FULL.teachers.map(t=>t.id);p.courseIds=FULL.classes.map(c=>c.id);persist()};
+ document.getElementById('visNone').onclick=()=>{p.teacherIds=[];p.courseIds=[];currentClass=null;persist()};
+ const vs=document.getElementById('visSearch');vs.oninput=()=>{visQuery=vs.value;const pos=vs.selectionStart;renderVisibility();const n=document.getElementById('visSearch');n.focus();n.setSelectionRange(pos,pos)};
+}
+FULL=db;ensureProfiles();db=makeView();
+
+let currentClass=null, modalAction=null;
+function loadDB(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.teachers)&&Array.isArray(x.classes))return x}catch(e){}return structuredClone(INITIAL)}
+function persist(){localStorage.setItem(KEY,JSON.stringify(FULL));renderAll()}
+function fa(n){return Number(n||0).toLocaleString('fa-IR')}
+function money(n){return fa(n)+' تومان'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function teacher(id){return db.teachers.find(t=>t.id===id)}
+function course(id){return db.classes.find(c=>c.id===id)}
+function completed(c){return c.sessions.filter(s=>s.status==='done').length}
+function totalBudget(c){return c.sessions.reduce((a,s)=>a+Number(s.budget||0),0)}
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2300)}
+function renderSide(){document.getElementById('sideTeachers').innerHTML=db.teachers.map(t=>`<button class="navbtn teacher-link" data-teacher="${t.id}" title="نمایش دوره‌های ${esc(t.name)}"><span class="avatar">${esc((t.name||'?').slice(0,1))}</span><span>${esc(t.name)}</span><em class="side-badge">${fa(db.classes.filter(c=>c.teacherId===t.id).length)}</em></button>`).join('');document.querySelectorAll('[data-teacher]').forEach(b=>b.onclick=()=>{showTeacher(b.dataset.teacher);setMenu(false)});const n=document.getElementById('sideTeacherCount');if(n)n.textContent=fa(db.teachers.length)}
+function classCard(c){let t=teacher(c.teacherId),p=c.sessions.length?Math.round(completed(c)/c.sessions.length*100):0;return `<article class="panel class-card" data-class="${c.id}" style="--accent:${accent(c.subject)}"><div class="card-top"><div class="subject-icon">${icon(c.subject)}</div><div style="display:flex;gap:6px;align-items:center"><span class="tag">${esc(c.grade||'بدون پایه')}</span><button class="mini edit-name" data-rename="${c.id}" title="ویرایش نام دوره">✎</button></div></div><h3>${esc(c.title||c.subject)}</h3><div class="teacher-name">${esc(c.subject)} · ${esc(t?.name||'بدون معلم')}</div><div class="progress"><span style="width:${p}%"></span></div><div class="card-foot"><span>${fa(completed(c))} از ${fa(c.sessions.length)} جلسه</span><b>${fa(p)}٪</b></div></article>`}
+function accent(s){return ({'فیزیک':'#2f80ed','شیمی':'#14966c','ریاضی':'#e8590c','زیست‌شناسی':'#9c36b5','زیست':'#9c36b5','فارسی':'#c2255c','عربی':'#7048e8','زبان':'#0c8599'})[s]||'#5267e8'}
+function catColor(c){return ({'پیش‌نیاز':'#c78321','اصلی':'#5267e8','آفلاین':'#0c8599','تکالیف':'#d6336c','حل ویدئویی':'#7048e8'})[c]||'#758097'}
+function groupedHTML(c,rows){
+ if(!rows.length)return '<div class="empty">جلسه‌ای اضافه نشده است.</div>';
+ const order=[],map={};
+ c.sessions.forEach((s,i)=>{const k=s.category||'جلسه';if(!map[k]){map[k]=[];order.push(k)}map[k].push(i)});
+ return order.map(k=>{const idx=map[k],done=idx.filter(i=>c.sessions[i].status==='done').length,seen=idx.filter(i=>c.sessions[i].viewed).length;
+  return `<details class="sess-group" open style="--c:${catColor(k)}"><summary><span class="grp-dot"></span><b>${esc(k)}</b><span class="grp-count">${fa(idx.length)} جلسه</span><span class="grp-seen">${fa(seen)} دیده‌شده</span><span class="grp-seen">${fa(idx.filter(i=>c.sessions[i].hwDone).length)} تکلیف انجام‌شده</span></summary><div class="grp-body">${idx.map(i=>rows[i]).join('')}</div></details>`}).join('')}
+
+function heroDateHTML(){
+ const d=new Date(),P=(o)=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',o).format(d);
+ const wd=P({weekday:'long'}),day=P({day:'numeric'}),mon=P({month:'long'}),yr=P({year:'numeric'});
+ const g=new Intl.DateTimeFormat('fa-IR-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'}).format(d);
+ const t=new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit'}).format(d);
+ return `<div class="hero-date"><span class="hd-wd">${wd}</span><b class="hd-day">${day}</b><span class="hd-mon">${mon} ${yr}</span><span class="hd-g">${g}</span><span class="hd-time" id="heroClock">🕒 ${t}</span></div>`}
+setInterval(()=>{const e=document.querySelector('.hero-date');if(e)e.outerHTML=heroDateHTML()},30000);
+const treeOpen={};
+function renderHero(){
+ const all=db.classes.reduce((a,c)=>a+c.sessions.length,0),seen=db.classes.reduce((a,c)=>a+c.sessions.filter(s=>s.viewed).length,0),p=all?Math.round(seen/all*100):0;
+ const h=new Date().getHours(),g=h<5?'شب بخیر 🌙':h<12?'صبح بخیر ☀️':h<17?'ظهر بخیر 🌤':h<20?'عصر بخیر 🌇':'شب بخیر 🌙';
+ const next=db.classes.map(c=>({c,s:c.sessions.find(x=>!x.viewed)})).filter(x=>x.s)[0];
+ const dateCard=heroDateHTML(),hwAll=db.classes.reduce((a,c)=>a+c.sessions.filter(x=>x.hwDone).length,0),left=all-seen;document.getElementById('hero').innerHTML=`<div class="hero-text"><small>${g} — ${esc(actP().name)}</small><h2>پیشرفت کلی آموزشت</h2><p>${fa(seen)} جلسه از ${fa(all)} جلسه را دیده‌ای در ${fa(db.classes.length)} دوره با ${fa(db.teachers.length)} معلم.</p><div class="hero-chips"><span>📚 ${fa(left)} جلسه باقی‌مانده</span><span>✅ ${fa(hwAll)} تکلیف انجام‌شده</span></div><div class="hero-bar"><span style="width:${p}%"></span></div>${next?`<button class="btn hero-btn" data-open="${next.c.id}">▶ ادامه: ${esc(next.c.title)} — ${esc(next.s.title)}</button>`:''}</div>${dateCard}<div class="hero-ring" style="--p:${p}"><b>${fa(p)}٪</b><small>دیده‌شده</small></div>`;
+ const hb=document.querySelector('#hero [data-open]');if(hb)hb.onclick=()=>openClass(hb.dataset.open)}
+function renderTree(){
+ const box=document.getElementById('tree');
+ const isOpen=(k,def)=>k in treeOpen?treeOpen[k]:def;
+ const html=db.teachers.map(t=>{
+  const cs=db.classes.filter(c=>c.teacherId===t.id);if(!cs.length)return '';
+  const tk='t:'+t.id;
+  return `<details class="tr tr1" data-k="${tk}" ${isOpen(tk,true)?'open':''}><summary><span class="tr-av">${esc((t.name||'?').slice(0,1))}</span><span class="tr-name"><b>${esc(t.name)}</b><small>${esc(t.specialty||'')}</small></span><span class="tr-chip">${fa(cs.length)} دوره</span></summary><div class="tr-body">${cs.map(c=>{
+   const ck='c:'+c.id,seen=c.sessions.filter(s=>s.viewed).length,p=c.sessions.length?Math.round(seen/c.sessions.length*100):0;
+   const cats=[],mp={};c.sessions.forEach(s=>{const k=s.category||'جلسه';if(!mp[k]){mp[k]=[];cats.push(k)}mp[k].push(s)});
+   return `<details class="tr tr2" data-k="${ck}" style="--accent:${accent(c.subject)}" ${isOpen(ck,false)?'open':''}><summary><span class="tr-ico">${icon(c.subject)}</span><span class="tr-name"><b>${esc(c.title)}</b><small>${esc(c.subject)} · ${esc(c.grade||'')}</small></span><span class="tr-mini"><i style="width:${p}%"></i></span><span class="tr-chip">${fa(seen)}/${fa(c.sessions.length)}</span><button class="mini tr-go" data-open="${c.id}">باز کردن دوره ↗</button></summary><div class="tr-body">${cats.map(k=>{
+    const kk='k:'+c.id+':'+k,list=mp[k],sn=list.filter(s=>s.viewed).length;
+    return `<details class="tr tr3" data-k="${kk}" style="--c:${catColor(k)}" ${isOpen(kk,false)?'open':''}><summary><span class="grp-dot"></span><b>${esc(k)}</b><span class="tr-chip">${fa(sn)}/${fa(list.length)}</span></summary><div class="tr-body tr-sessions">${list.map(s=>`<div class="tr-sess ${s.viewed?'seen':''}" data-open="${c.id}"><span class="tr-check">${s.viewed?'✓':'○'}</span><span class="tr-st">${esc(s.title)}${s.marker?' '+esc(s.marker):''}</span><small>${esc((s.lessonPlan||s.chapter||'').replace(/^-\s*/,'').split('\n')[0])}</small></div>`).join('')}</div></details>`}).join('')}</div></details>`}).join('')}</div></details>`}).join('');
+ box.innerHTML=html||'<div class="empty">هنوز دوره‌ای ثبت نشده است.</div>';
+ if(!box._bound){box._bound=true;
+  box.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.k)treeOpen[d.dataset.k]=d.open},true);
+  box.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){e.preventDefault();openClass(o.dataset.open)}})}}
+function treeSet(fn){document.querySelectorAll('#tree details').forEach(d=>{const v=fn(d);d.open=v;treeOpen[d.dataset.k]=v})}
+function renameClass(id){const c=course(id);if(!c)return;modal('ویرایش نام دوره',field('نام دوره','title',c.title,'text',true),d=>{if(!d.title.trim())return toast('نام دوره نمی‌تواند خالی باشد');c.title=d.title.trim();persist();toast('نام دوره تغییر کرد')})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rename]');if(b){e.stopPropagation();e.preventDefault();renameClass(b.dataset.rename)}},true);
+function icon(s){return ({'فیزیک':'⚛️','شیمی':'🧪','ریاضی':'∑','زیست‌شناسی':'🧬','زیست':'🧬','فارسی':'📚','عربی':'📝','زبان':'🌐'})[s]||'📘'}
+function renderHome(){
+ let all=db.classes.reduce((a,c)=>a+c.sessions.length,0),done=db.classes.reduce((a,c)=>a+completed(c),0);
+ document.getElementById('stats').innerHTML=[['♙','معلم‌ها',db.teachers.length],['▦','دوره‌ها',db.classes.length],['☰','کل جلسات',all],['◈','جلسات دیده‌شده',db.classes.reduce((a,c)=>a+c.sessions.filter(s=>s.viewed).length,0)]].map(x=>`<div class="stat"><div class="stat-ico">${x[0]}</div><div><small>${x[1]}</small><strong>${typeof x[2]==='number'?fa(x[2]):x[2]}</strong></div></div>`).join('');
+ document.getElementById('classGrid').innerHTML=db.classes.length?db.classes.map(classCard).join(''):'<div class="empty">هنوز دوره‌ای ثبت نشده است. از «دوره جدید» شروع کن.</div>';
+ renderHero();renderTree();
+ document.querySelectorAll('[data-class]').forEach(el=>el.onclick=()=>openClass(el.dataset.class))
+}
+function statusName(s){return s==='done'?'تکمیل‌شده':s==='progress'?'در حال برگزاری':'برنامه‌ریزی‌شده'}
+function renderTeachers(){document.getElementById('teacherGrid').innerHTML=db.teachers.map(t=>{let cs=db.classes.filter(c=>c.teacherId===t.id);return `<div class="panel teacher-card"><div class="card-top"><div class="subject-icon">♙</div><span class="tag">${esc(t.specialty||'مدرس')}</span></div><h3>${esc(t.name)}</h3><p>${esc(t.phone||'شماره تماس ثبت نشده')} · ${fa(cs.length)} دوره</p><div class="actions"><button class="btn soft" data-tedit="${t.id}">ویرایش</button><button class="btn" data-tshow="${t.id}">مشاهده دوره‌ها</button><button class="btn danger" data-tdel="${t.id}">حذف</button></div></div>`}).join('')||'<div class="empty">هنوز معلمی ثبت نشده است.</div>';
+ document.querySelectorAll('[data-tedit]').forEach(b=>b.onclick=()=>teacherForm(b.dataset.tedit));document.querySelectorAll('[data-tdel]').forEach(b=>b.onclick=()=>deleteTeacher(b.dataset.tdel));document.querySelectorAll('[data-tshow]').forEach(b=>b.onclick=()=>showTeacher(b.dataset.tshow))}
+function renderClasses(){let q=(document.getElementById('classSearch').value||'').trim().toLowerCase();let cs=db.classes.filter(c=>(c.title+c.subject+(teacher(c.teacherId)?.name||'')).toLowerCase().includes(q));document.getElementById('allClasses').innerHTML=cs.map(classCard).join('')||'<div class="empty">موردی پیدا نشد.</div>';document.querySelectorAll('[data-class]').forEach(el=>el.onclick=()=>openClass(el.dataset.class))}
+function showView(v){document.getElementById('overview').classList.toggle('hide',v!=='home');document.getElementById('teachersView').style.display=v==='teachers'?'block':'none';document.getElementById('classesView').style.display=v==='classes'?'block':'none';document.getElementById('visibilityView').style.display=v==='visibility'?'block':'none';document.getElementById('helpView').style.display=v==='help'?'block':'none';document.getElementById('detailView').classList.remove('show');document.getElementById('pageTitle').textContent=({home:'داشبورد کلاس‌ها',teachers:'مدیریت معلم‌ها',classes:'کلاس‌ها و دوره‌ها',visibility:'مدیریت نمایش',help:'راهنمای پنل'})[v];document.getElementById('pageDesc').textContent=({home:'نمای کلی معلم‌ها، دوره‌ها و وضعیت جلسات',teachers:'پروفایل مدرس‌ها و دوره‌های مرتبط',classes:'مشخصات دوره‌ها، مشخصات و سرفصل‌ها',visibility:'نمایه‌ها و مخفی/نمایش معلم‌ها و دوره‌ها',help:'آموزش کوتاه و تصویری هر بخش پنل'})[v];document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));currentClass=null}
+function openClass(id){let c=course(id);if(!c)return;currentClass=id;document.getElementById('overview').classList.add('hide');document.getElementById('teachersView').style.display='none';document.getElementById('classesView').style.display='none';document.getElementById('visibilityView').style.display='none';document.getElementById('helpView').style.display='none';document.getElementById('detailView').classList.add('show');document.getElementById('pageTitle').textContent=c.subject+' | '+c.title;document.getElementById('pageDesc').textContent='جزئیات دوره و جلسات';let t=teacher(c.teacherId);let p=c.sessions.length?Math.round(completed(c)/c.sessions.length*100):0;
+ document.getElementById('detailHead').style.setProperty('--accent',accent(c.subject));document.getElementById('detailHead').innerHTML=`<div><span class="tag">${esc(c.year||'')}</span><h2>${esc(c.title)} <button class="mini rename-btn" data-rename="${c.id}">✎ ویرایش نام</button></h2><p>${esc(c.subject)} · ${esc(t?.name||'بدون معلم')} · ${esc(c.grade||'')}</p><p style="margin-top:8px">${esc(c.description||'توضیحی برای این دوره ثبت نشده است.')}</p></div><div class="detail-metrics"><div class="metric"><small>تعداد جلسات</small><b>${fa(c.sessions.length)}</b></div><div class="metric"><small>پیشرفت</small><b>${fa(p)}٪</b></div></div>`;
+ document.getElementById('sessionList').innerHTML=groupedHTML(c,c.sessions.map((s,i)=>`<div class="session"><div class="session-n">${fa(i+1)}</div><div class="session-info"><b>${esc(s.title)} <span class="marker-pill">${esc(s.marker||'')}</span></b><small><b class="cat-pill" style="--c:${catColor(s.category)}">${esc(s.category||'جلسه')}</b> · ${esc(s.chapter||'بدون مبحث')} ${s.date?'· '+esc(s.date):''} ${s.duration?'· '+esc(s.duration):''} · ویدئو: ${fa((s.videoUrls||[]).length)} · جزوه: ${fa((s.handoutUrls||[]).length)}</small>${s.lessonPlan?`<div class="session-plan">📖 ${esc(s.lessonPlan)}</div>`:''}${s.notes?`<div class="session-note">📝 ${esc(s.notes)}</div>`:''}<div class="session-tools"><button class="mini ${s.viewed?'session-viewed':''}" data-viewed="${s.id}">${s.viewed?'✓ دیده‌ام':'○ هنوز ندیده‌ام'}</button><button class="mini ${s.hwDone?'session-viewed':''}" data-hw="${s.id}">${s.hwDone?'✓ تکلیف انجام شد':'○ تکلیف انجام نشده'}</button><button class="mini" data-marker="${s.id}">🏷 علامت</button><button class="mini" data-quicknote="${s.id}">📝 یادداشت</button></div></div><span class="status ${s.status}">${statusName(s.status)}</span><div class="session-actions"><button class="mini" data-sedit="${s.id}">ویرایش</button><button class="mini" data-sopen="${s.id}">▶</button></div></div>`));var _sq=document.getElementById('sessionSearch');if(_sq)_sq.value='';
+ document.getElementById('budgetSummary').innerHTML=`<div class="budget-line"><span>جلسات دیده‌شده</span><b>${fa(c.sessions.filter(s=>s.viewed).length)} / ${fa(c.sessions.length)}</b></div><div class="budget-line"><span>تکالیف انجام‌شده</span><b>${fa(c.sessions.filter(s=>s.hwDone).length)} / ${fa(c.sessions.length)}</b></div><div class="budget-line"><span>جلسات تکمیل‌شده</span><b>${fa(completed(c))} / ${fa(c.sessions.length)}</b></div><div class="budget-line"><span>جلسات باقی‌مانده</span><b>${fa(c.sessions.length-completed(c))}</b></div>`;
+ document.getElementById('syllabusText').textContent=c.syllabus||'هنوز سرفصل یا برنامه آموزشی ثبت نشده است. از ویرایش مشخصات دوره، فصل‌ها و مباحث را وارد کن.';
+ document.querySelectorAll('[data-sedit]').forEach(b=>b.onclick=()=>sessionForm(id,b.dataset.sedit));document.querySelectorAll('[data-sopen]').forEach(b=>b.onclick=()=>openVideo(id,b.dataset.sopen));document.querySelectorAll('[data-viewed]').forEach(b=>b.onclick=()=>{let s=c.sessions.find(x=>x.id===b.dataset.viewed);s.viewed=!s.viewed;persist();openClass(id)});document.querySelectorAll('[data-hw]').forEach(b=>b.onclick=()=>{let s=c.sessions.find(x=>x.id===b.dataset.hw);s.hwDone=!s.hwDone;persist();openClass(id)});document.querySelectorAll('[data-marker]').forEach(b=>b.onclick=()=>{let s=c.sessions.find(x=>x.id===b.dataset.marker),marks=['','⭐','❗','🔖','❓','🔥'];let n=marks.indexOf(s.marker||'');s.marker=marks[(n+1)%marks.length];persist();openClass(id)});document.querySelectorAll('[data-quicknote]').forEach(b=>b.onclick=()=>sessionForm(id,b.dataset.quicknote))}
+function openVideo(cid,sid){let s=course(cid).sessions.find(x=>x.id===sid);if(!s?.videoUrls?.length){toast('برای این جلسه لینکی ثبت نشده است.');return}window.open(s.videoUrls[0],'_blank','noopener')}
+function showTeacher(id){let t=teacher(id);if(!t)return;showView('classes');document.getElementById('classSearch').value=t.name;renderClasses();document.getElementById('pageTitle').textContent='دوره‌های '+t.name}
+function modal(title,fields,action){document.getElementById('modalTitle').textContent=title;document.getElementById('formFields').innerHTML=fields;modalAction=action;document.getElementById('modalWrap').classList.add('open')}
+function field(label,name,value='',type='text',full=false,placeholder=''){return `<div class="field ${full?'full':''}"><label>${label}</label>${type==='textarea'?`<textarea name="${name}" placeholder="${placeholder}">${esc(value)}</textarea>`:`<input name="${name}" type="${type}" value="${esc(value)}" placeholder="${placeholder}" ${type==='number'?'min="0"':''}>`}</div>`}
+function teacherForm(id){let t=id?teacher(id):{name:'',phone:'',specialty:'',bio:''};modal(id?'ویرایش معلم':'افزودن معلم',field('نام و نام خانوادگی','name',t.name)+field('تخصص / درس','specialty',t.specialty)+field('شماره تماس','phone',t.phone)+field('توضیحات','bio',t.bio,'textarea',true),d=>{if(!d.name.trim())return toast('نام معلم را وارد کن');if(id)Object.assign(teacher(id),d);else addT({...d,id:'t_'+Date.now()});persist();toast('اطلاعات معلم ذخیره شد')})}
+function classForm(id){let c=id?course(id):{teacherId:db.teachers[0]?.id||'',subject:'',title:'',grade:'',year:'۱۴۰۶',description:'',syllabus:''};let opts=db.teachers.map(t=>`<option value="${t.id}" ${t.id===c.teacherId?'selected':''}>${esc(t.name)}</option>`).join('');modal(id?'ویرایش دوره':'افزودن دوره / کلاس',`<div class="field"><label>معلم</label><select name="teacherId">${opts}</select></div>`+field('نام درس','subject',c.subject)+field('عنوان دوره / کلاس','title',c.title)+field('پایه تحصیلی','grade',c.grade)+field('سال تحصیلی','year',c.year)+field('توضیحات دوره','description',c.description,'textarea',true)+field('سرفصل‌ها و برنامه کلی دوره (هر فصل در یک خط)','syllabus',c.syllabus,'textarea',true,'مثلاً فصل ۱: حرکت‌شناسی | ۴ جلسه | ۲۰٪'),d=>{if(!d.teacherId)return toast('ابتدا یک معلم اضافه کن');if(!d.subject.trim()||!d.title.trim())return toast('نام درس و عنوان دوره الزامی است');if(id)Object.assign(course(id),d);else addC({...d,id:'c_'+Date.now(),sessions:[]});persist();if(id)openClass(id);toast('دوره ذخیره شد')})}
+function sessionForm(cid,sid){
+ let c=course(cid),s=sid?c.sessions.find(x=>x.id===sid):{title:'',chapter:'',topics:'',date:'',duration:'',status:'planned',category:'اصلی',videoUrls:[],handoutUrls:[],homework:'',notes:'',lessonPlan:'',viewed:false,marker:''};
+ const checked=s.viewed?'checked':'';
+ modal(sid?'ویرایش جلسه':'افزودن جلسه',
+ field('عنوان جلسه','title',s.title)+
+ `<div class="field"><label>بخش دوره</label><select name="category"><option value="پیش‌نیاز" ${s.category==='پیش‌نیاز'?'selected':''}>جلسه پیش‌نیاز</option><option value="اصلی" ${s.category==='اصلی'?'selected':''}>جلسه اصلی</option><option value="آفلاین" ${s.category==='آفلاین'?'selected':''}>جلسه آفلاین</option></select></div>`+
+ `<div class="field"><label>وضعیت مشاهده</label><label style="display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:10px;color:var(--ink)"><input type="checkbox" name="viewed" value="true" ${checked} style="width:auto"> این جلسه را دیده‌ام</label></div>`+
+  `<div class="field"><label style="display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:10px;color:var(--ink)"><input type="checkbox" name="hwDone" value="true" ${s.hwDone?'checked':''} style="width:auto"> تکلیف این جلسه را انجام داده‌ام</label></div>`+
+ `<div class="field"><label>علامت مخصوص</label><select name="marker"><option value="" ${!s.marker?'selected':''}>بدون علامت</option><option value="⭐" ${s.marker==='⭐'?'selected':''}>⭐ مهم</option><option value="❗" ${s.marker==='❗'?'selected':''}>❗ نیاز به مرور</option><option value="🔖" ${s.marker==='🔖'?'selected':''}>🔖 نشان‌گذاری</option><option value="❓" ${s.marker==='❓'?'selected':''}>❓ سؤال دارم</option><option value="🔥" ${s.marker==='🔥'?'selected':''}>🔥 اولویت بالا</option></select></div>`+
+ `<div class="field"><label>وضعیت پیشرفت</label><select name="status"><option value="planned" ${s.status==='planned'?'selected':''}>برنامه‌ریزی‌شده</option><option value="progress" ${s.status==='progress'?'selected':''}>در حال برگزاری</option><option value="done" ${s.status==='done'?'selected':''}>تکمیل‌شده</option></select></div>`+
+ `<details class="advanced-fields"><summary>جزئیات تکمیلی جلسه (برای باز کردن بزن)</summary><div class="advanced-inner">`+
+ field('طرح درس و توضیحات آموزشی جلسه','lessonPlan',s.lessonPlan||'','textarea',true,'طرح درس یا توضیحاتی که برای این جلسه داری اینجا وارد کن...')+
+ field('فصل / مبحث','chapter',s.chapter)+field('تاریخ برگزاری','date',s.date)+field('مدت جلسه','duration',s.duration)+
+ field('موضوعات و نکات جلسه','topics',s.topics,'textarea',true)+
+ field('لینک ویدئو (هر لینک در یک خط)','videoUrls',(s.videoUrls||[]).join('\n'),'textarea',true)+
+ field('لینک جزوه (هر لینک در یک خط)','handoutUrls',(s.handoutUrls||[]).join('\n'),'textarea',true)+
+ field('تکلیف جلسه','homework',s.homework,'textarea',true)+
+ field('یادداشت شخصی','notes',s.notes,'textarea',true)+
+ `</div></details>`,
+ d=>{
+   if(!d.title.trim())return toast('عنوان جلسه را وارد کن');
+   d.viewed=!!d.viewed;d.hwDone=!!d.hwDone;d.marker=d.marker||'';
+   d.videoUrls=(d.videoUrls||'').split('\n').map(x=>x.trim()).filter(Boolean);
+   d.handoutUrls=(d.handoutUrls||'').split('\n').map(x=>x.trim()).filter(Boolean);
+   if(sid)Object.assign(s,d);else c.sessions.push({...d,id:'s_'+Date.now()});
+   persist();openClass(cid);toast('جلسه ذخیره شد');
+ });
+}
+
+function quickCreateForm(){
+ const defaultTeacher=db.teachers[0]||{};
+ modal('ساخت سریع معلم، دوره و جلسات',
+ field('نام معلم','teacherName','','text')+
+ field('تخصص / درس','specialty','','text')+
+ field('نام درس','subject','','text')+
+ field('عنوان دوره / کلاس','courseTitle','','text',true)+
+ field('تعداد جلسات موردنظر','sessionCount','20','number')+
+ `<div class="field"><label>الگوی نام‌گذاری جلسات</label><select name="naming"><option value="جلسه">جلسه ۱، جلسه ۲، ...</option><option value="جلسه-دو رقمی">جلسه 01، جلسه 02، ...</option><option value="فقط شماره">۱، ۲، ۳، ...</option></select></div>`+
+ `<div class="field"><label>نوع جلسات</label><select name="category"><option value="اصلی">جلسات اصلی</option><option value="پیش‌نیاز">جلسات پیش‌نیاز</option><option value="آفلاین">جلسات آفلاین</option></select></div>`+
+ field('پایه / رشته','grade','رشته مشترک')+
+ field('سال تحصیلی','year','۱۴۰۶')+
+ field('توضیحات دوره','description','','textarea',true),
+ d=>{
+   const count=Math.max(1,Math.min(300,parseInt(d.sessionCount,10)||0));
+   if(!d.teacherName.trim()||!d.subject.trim()||!d.courseTitle.trim())return toast('نام معلم، درس و عنوان دوره را وارد کن');
+   const tid='t_'+Date.now(), cid='c_'+(Date.now()+1);
+   const t={id:tid,name:d.teacherName.trim(),specialty:d.specialty.trim()||d.subject.trim(),phone:'',bio:''};
+   const sessions=Array.from({length:count},(_,i)=>{
+     const n=i+1, num=d.naming==='جلسه-دو رقمی'?String(n).padStart(2,'0'):String(n);
+     const title=d.naming==='فقط شماره'?fa(n):'جلسه '+num;
+     return {id:'qs_'+Date.now()+'_'+n,title,chapter:'',topics:'',date:'',duration:'',budget:0,status:'planned',category:d.category||'اصلی',videoUrls:[],handoutUrls:[],homework:'',notes:'',viewed:false,marker:''};
+   });
+   addT(t);
+   addC({id:cid,teacherId:tid,subject:d.subject.trim(),title:d.courseTitle.trim(),grade:d.grade||'',year:d.year||'۱۴۰۶',description:d.description||'',syllabus:'',sessions});
+   persist();renderAll();openClass(cid);toast('معلم و '+fa(count)+' جلسه ساخته شد');
+ });
+}
+
+
+/* ===== افزودن دوره با چسباندن متن ===== */
+function normFa(x){return String(x||'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))}
+function toFaDigits(x){return String(x).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
+function nameKey(x){return normFa(x).replace(/^(استاد|دکتر|مهندس)\s*/,'').replace(/[\s\u200c]+/g,'')}
+function parseCourseText(raw){
+ const lines=normFa(raw).replace(/\r/g,'').split('\n');
+ const r={title:'',teacher:'',grade:'',subject:'',year:'',sessions:[]};
+ let cat='اصلی',free='';
+ const catOf=t=>/پیش.?نیاز/.test(t)?'پیش‌نیاز':/آفلاین/.test(t)?'آفلاین':/تکلیف|تکالیف/.test(t)?'تکالیف':/حل\s*ویدئویی|حل\s*ویدیویی/.test(t)?'حل ویدئویی':/اصلی/.test(t)?'اصلی':null;
+ lines.forEach(orig=>{
+  const rawLine=orig.replace(/\u200f|\u200e/g,'').trimEnd();
+  if(!rawLine.trim())return;
+  if(r.sessions.length&&/^\s*[-–•*]\s*\S/.test(rawLine)){const last=r.sessions[r.sessions.length-1];last.lessonPlan+=(last.lessonPlan?'\n':'')+rawLine.trim();return}
+  let line=rawLine.replace(/\p{Extended_Pictographic}|\uFE0F/gu,'').replace(/^[^\p{L}\p{N}]+/u,'').replace(/[^\p{L}\p{N})\]]+$/u,'').trim();
+  if(!line||!/[\p{L}\p{N}]/u.test(line))return;
+  let m;
+  if((m=line.match(/^(دوره|عنوان)\s*[:：]\s*(.+)$/))){r.title=m[2].trim();return}
+  if((m=line.match(/^(استاد|معلم|مدرس)\s*[:：]\s*(.+)$/))){r.teacher=m[2].trim();return}
+  if((m=line.match(/^(رشته|پایه|مقطع)\s*[:：]\s*(.+)$/))){r.grade=m[2].trim();return}
+  if((m=line.match(/^درس\s*[:：]\s*(.+)$/))){r.subject=m[1].trim();return}
+  if((m=line.match(/^سال(\s*تحصیلی)?\s*[:：]\s*(.+)$/))){r.year=m[2].trim();return}
+  if((m=line.match(/^(جلسه)\s*(\d+)\s*(?:[:：←→\-–—]+\s*(.*))?$/))){
+   let plan=(m[3]||'').replace(/\s*\bEND\b\s*$/i,'').replace(/\s+/g,' ').trim();
+   r.sessions.push({title:'جلسه '+m[2],category:cat,lessonPlan:plan});return}
+  if((m=line.match(/^(.{1,40}?)\s*[←→]\s*(.*)$/))&&!/^(جلسات|دوره|استاد)/.test(m[1])){
+   r.sessions.push({title:m[1].trim(),category:cat,lessonPlan:(m[2]||'').replace(/\s*\bEND\b\s*$/i,'').trim()});return}
+  if(/^جلسات?(\s|$)/.test(line)||(line.length<=28&&catOf(line)&&!/[:：]/.test(line))){const c=catOf(line);if(c){cat=c;return}}
+  if(!r.sessions.length&&!r.title&&!/[:：]/.test(line)){r.title=line;return}
+  free+=(free?' ':'')+line;
+ });
+ const allTxt=r.title+' '+r.grade+' '+free;
+ if(!r.year){const y=(allTxt+' '+normFa(raw)).match(/(1[34]\d\d)/);r.year=y?toFaDigits(y[1]):'۱۴۰۶'}else r.year=toFaDigits(r.year.replace(/\D/g,''))||r.year;
+ if(!r.grade){const g=allTxt.match(/(دوازدهم|یازدهم|دهم|نهم|هشتم|هفتم)(\s*(تجربی|ریاضی|انسانی))?/);r.grade=g?g[0]:'رشته مشترک'}
+ if(!r.subject){const subs=['ریاضی','فیزیک','شیمی','زیست','عربی','فارسی','زبان','دین و زندگی','ادبیات','هندسه','آمار','زمین‌شناسی'];const k=subs.find(x=>(r.title+' '+free+' '+r.grade).includes(x));if(k)r.subject=k}
+ return r}
+function pasteCourseForm(prefill=''){
+ modal('افزودن دوره با چسباندن متن',
+  `<div class="field full"><label>متن دوره را اینجا بچسبان (نام دوره، استاد، رشته و فهرست جلسات)</label><textarea name="text" id="pasteText" style="min-height:230px" placeholder="🏘| دوره : نهایی ریاضی&#10;👤| استاد : نام استاد&#10;🎓| رشته : دوازدهم تجربی&#10;■ جلسه 01← فصل اول&#10;■ جلسه 02← فصل دوم">${esc(prefill)}</textarea></div>`+
+  `<div class="field full" id="pastePrev" style="font-size:12px;color:var(--muted);line-height:2">با چسباندن متن، پیش‌نمایش اینجا ظاهر می‌شود.</div>`+
+  field('نام درس (فقط اگر خودش تشخیص نداد)','subject','')+field('نام استاد (فقط اگر در متن نبود)','teacher',''),
+  d=>{
+   const r=parseCourseText(d.text||'');
+   if(d.subject&&d.subject.trim())r.subject=d.subject.trim();
+   if(d.teacher&&d.teacher.trim())r.teacher=d.teacher.trim();
+   if(!r.sessions.length){toast('هیچ جلسه‌ای در متن پیدا نشد');return setTimeout(()=>pasteCourseForm(d.text||''),50)}
+   if(!r.teacher){toast('نام استاد پیدا نشد؛ آن را وارد کن');return setTimeout(()=>pasteCourseForm(d.text||''),50)}
+   let t=db.teachers.find(x=>nameKey(x.name)===nameKey(r.teacher));
+   if(!t){if(!r.subject){toast('نام درس را وارد کن');return setTimeout(()=>pasteCourseForm(d.text||''),50)}
+    t={id:'t_'+Date.now(),name:r.teacher.replace(/^(استاد|دکتر)\s*/,'').trim(),specialty:r.subject,phone:'',bio:''};addT(t)}
+   if(!r.subject)r.subject=t.specialty||'درس';
+   const stamp=Date.now(),cid='c_'+stamp;
+   const sessions=r.sessions.map((x,i)=>({id:'ps_'+stamp+'_'+(i+1),title:x.title,chapter:'',topics:'',date:'',duration:'',budget:0,status:'planned',category:x.category,videoUrls:[],handoutUrls:[],homework:'',notes:'',lessonPlan:x.lessonPlan,viewed:false,hwDone:false,marker:''}));
+   addC({id:cid,teacherId:t.id,subject:r.subject,title:r.title||('دوره '+r.subject),grade:r.grade,year:r.year,tuition:0,description:'دوره '+(r.title||r.subject)+' استاد '+t.name,syllabus:'جلسات: '+fa(sessions.length)+' جلسه',sessions});
+   persist();renderAll();openClass(cid);toast('دوره با '+fa(sessions.length)+' جلسه ساخته شد');
+  });
+ const ta=document.getElementById('pasteText'),pv=document.getElementById('pastePrev');
+ const upd=()=>{const v=ta.value.trim();if(!v){pv.textContent='با چسباندن متن، پیش‌نمایش اینجا ظاهر می‌شود.';return}
+  const r=parseCourseText(v),cats={};r.sessions.forEach(x=>cats[x.category]=(cats[x.category]||0)+1);
+  const withPlan=r.sessions.filter(x=>x.lessonPlan).length;
+  pv.innerHTML='✅ دوره: <b>'+esc(r.title||'—')+'</b> | استاد: <b>'+esc(r.teacher||'—')+'</b> | رشته: <b>'+esc(r.grade)+'</b> | درس: <b>'+esc(r.subject||'—')+'</b> | سال: <b>'+esc(r.year)+'</b><br>📚 '+fa(r.sessions.length)+' جلسه ('+Object.entries(cats).map(([k,n])=>esc(k)+' '+fa(n)).join('، ')+') — '+fa(withPlan)+' جلسه با طراح درس'};
+ ta.oninput=upd;upd()}
+
+function deleteTeacher(id){let t=teacher(id);if(!confirm(`معلم «${t.name}» حذف شود؟ دوره‌های وابسته نیز حذف می‌شوند.`))return;FULL.classes=FULL.classes.filter(c=>c.teacherId!==id);FULL.teachers=FULL.teachers.filter(x=>x.id!==id);persist();renderTeachers();toast('معلم حذف شد')}
+function deleteClass(){let c=course(currentClass);if(!c||!confirm(`دوره «${c.title}» حذف شود؟`))return;FULL.classes=FULL.classes.filter(x=>x.id!==currentClass);currentClass=null;persist();showView('home');toast('دوره حذف شد')}
+
+function applyTheme(){const dark=localStorage.getItem('academy_theme')==='dark';document.body.classList.toggle('dark',dark);const b=document.getElementById('themeToggle');if(b)b.textContent=dark?'☀️ حالت روشن':'🌙 حالت تیره'}
+
+
+/* ===== راهنما ===== */
+const HELP=[
+ {ico:'🏠',c:'#5267e8',t:'داشبورد',chip:'داشبورد',d:'نمای کلی همه‌چیز',go:['home','برو به داشبورد'],steps:['کادر بالا: پیشرفت کلی، تاریخ امروز و دکمه ▶ برای ادامه جلسه بعدی.','کارت‌ها: تعداد معلم، دوره و جلسه‌های دیده‌شده.','روی هر دوره بزن تا وارد جلسه‌هایش شوی.','«خلاصه شاخه‌ای» همه‌چیز را به‌صورت درختی نشان می‌دهد.']},
+ {ico:'👨‍🏫',c:'#2f80ed',t:'افزودن و ویرایش معلم',chip:'معلم',d:'معلم‌ها از منو',go:['teachers','برو به معلم‌ها'],steps:['منو ← «معلم‌ها» ← «＋ افزودن معلم».','نام و تخصص را بنویس و ذخیره کن.','روی کارت معلم: «ویرایش»، «مشاهده دوره‌ها» یا «حذف».','⚡ «ساخت سریع» معلم، دوره و جلسه‌ها را یک‌جا می‌سازد.']},
+ {ico:'📚',c:'#e8590c',t:'افزودن دوره',chip:'دوره',d:'دوره دستی یا سریع',go:['classes','برو به دوره‌ها'],steps:['«＋ دوره جدید» را بزن.','معلم، درس، عنوان، پایه و سال را وارد کن.','وارد دوره شو و جلسه‌ها را اضافه کن.','✎ روی کارت دوره: تغییر نام. «حذف دوره» داخل صفحه دوره است.']},
+ {ico:'📋',c:'#9c36b5',t:'افزودن با متن (سریع‌ترین راه)',chip:'افزودن با متن',d:'چسباندن پیام تلگرام',go:['paste','باز کردن فرم'],steps:['دکمه «📋 افزودن با متن» را بزن.','کل متن دوره را بچسبان (نام دوره، استاد، رشته، فهرست جلسه‌ها).','پیش‌نمایش را ببین و ذخیره کن.','دوره، معلم، جلسه‌ها و طراح درس خودکار ساخته می‌شوند.']},
+ {ico:'🎬',c:'#14966c',t:'جلسه‌ها',chip:'جلسه‌ها',d:'افزودن، کم‌کردن و ویرایش',steps:['داخل دوره: «＋ جلسه» برای افزودن جلسه جدید.','«ویرایش» کنار هر جلسه: عنوان، بخش (اصلی، آفلاین، پیش‌نیاز…)، تاریخ، وضعیت و طراح درس.','لینک ویدیو و جزوه را در فرم جلسه بگذار (هر لینک یک خط)؛ با ▶ باز می‌شود.','برای حذف جلسه، در فرم ویرایش گزینه حذف را بزن.','کادر جستجوی بالای لیست، جلسه را سریع پیدا می‌کند.']},
+ {ico:'✅',c:'#0c8599',t:'علامت‌گذاری جلسه‌ها',chip:'علامت‌گذاری',d:'دیده‌ام، تکلیف، علامت، یادداشت',steps:['«○ هنوز ندیده‌ام» ← با یک ضربه «✓ دیده‌ام» می‌شود.','«تکلیف انجام نشده» ← «✓ تکلیف انجام شد».','🏷 علامت: ⭐ مهم، ❗ فوری، 🔖 نشانک، ❓ سؤال، 🔥 مرور.','📝 یادداشت: نکته شخصی برای همان جلسه.','درصد پیشرفت در داشبورد خودکار حساب می‌شود.']},
+ {ico:'👁',c:'#7048e8',t:'مدیریت نمایش و نمایه‌ها',chip:'نمایش و نمایه',d:'مخفی‌کردن بدون حذف',go:['visibility','برو به مدیریت نمایش'],steps:['هر نمایه (مثلاً اسم تو) فهرست خودش را دارد؛ از بالای منو عوض می‌شود.','کلید هر معلم یا دوره را خاموش کن تا از منو و آمارها برود (حذف نمی‌شود).','هر وقت خواستی دوباره روشنش کن.','«＋ نمایه جدید» برای یک نفر دیگر با دوره‌های خودش.','✎ تغییر نام معلم؛ اگر اسمش با معلم دیگری یکی شد، پیشنهاد ادغام می‌دهد.','⇄ انتقال دوره: کنار هر دوره، یا چند دوره را تیک بزن و یک‌جا به یک معلم منتقل کن.','⇄ ادغام: همه دوره‌های یک معلم به معلم دیگر می‌رود. اسم‌های تکراری خودکار نشان داده می‌شوند.','↶ بازگردانی، آخرین جابه‌جایی را برمی‌گرداند.']},
+ {ico:'💾',c:'#c78321',t:'پشتیبان و بازیابی',chip:'پشتیبان',d:'نگهداری اطلاعات',steps:['اطلاعات فقط روی همین مرورگر ذخیره می‌شود.','«↓ پشتیبان» یک فایل می‌دهد؛ هر چند وقت یک بار بگیر.','روی دستگاه جدید «↑ بازیابی» و انتخاب همان فایل.']},
+ {ico:'🎨',c:'#d6336c',t:'ابزارهای کناری',chip:'ابزارها',d:'ظاهر، چاپ و جستجو',steps:['🌙 حالت تیره / ☀️ حالت روشن از بالای صفحه.','⎙ چاپ: خروجی مرتب از صفحه فعلی.','جستجوی منو: نام معلم یا بخش را سریع پیدا کن.']}
+];
+function renderHelp(){
+ const box=document.getElementById('helpView');if(!box)return;
+ box.innerHTML=`<div class="help-hero"><div><h2>❓ راهنمای کوتاه پنل</h2><p>هر بخش را باز کن؛ توضیح‌ها چند خط بیشتر نیست.</p></div><div class="help-chips">${HELP.map((h,i)=>`<button type="button" data-hjump="${i}">${h.ico} ${h.chip}</button>`).join('')}</div></div>
+ <div class="help-grid">${HELP.map((h,i)=>`<details class="help-card" id="help_${i}" style="--hc:${h.c}" ${i<2?'open':''}><summary><span class="help-ico">${h.ico}</span><span class="help-tt"><b>${h.t}</b><small>${h.d}</small></span><span class="help-arrow">‹</span></summary><ol>${h.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${h.go?`<button type="button" class="btn soft" data-hgo="${h.go[0]}">${h.go[1]} ↗</button>`:''}</details>`).join('')}</div>`;
+ box.querySelectorAll('[data-hjump]').forEach(b=>b.onclick=()=>{const d=document.getElementById('help_'+b.dataset.hjump);d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})});
+ box.querySelectorAll('[data-hgo]').forEach(b=>b.onclick=()=>{const g=b.dataset.hgo;if(g==='paste'){showView('home');pasteCourseForm()}else showView(g)})}
+renderHelp();document.getElementById('helpBtn').onclick=()=>showView('help');
+
+function renderAll(){renderProfileSel();renderVisibility();renderSide();renderHome();renderTeachers();renderClasses();if(currentClass)openClass(currentClass)}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{showView(b.dataset.view);setMenu(false)});
+document.getElementById('addMain').onclick=()=>teacherForm();document.getElementById('addTeacher').onclick=()=>teacherForm();document.getElementById('quickCreate').onclick=quickCreateForm;document.getElementById('addClass').onclick=()=>classForm();document.getElementById('pasteCourse').onclick=()=>pasteCourseForm();document.getElementById('pasteCourse2').onclick=()=>pasteCourseForm();document.getElementById('sidePaste').onclick=()=>{pasteCourseForm();setMenu(false)};document.getElementById('addClass2').onclick=()=>classForm();document.getElementById('sessionSearch').oninput=e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#sessionList .session').forEach(r=>r.style.display=(!q||r.textContent.toLowerCase().includes(q))?'':'none');document.querySelectorAll('#sessionList .sess-group').forEach(g=>{const any=[...g.querySelectorAll('.session')].some(r=>r.style.display!=='none');g.style.display=any?'':'none';if(q&&any)g.open=true})};document.getElementById('treeOpenAll').onclick=()=>treeSet(()=>true);document.getElementById('treeCloseAll').onclick=()=>treeSet(()=>false);document.getElementById('treeLevel1').onclick=()=>treeSet(d=>d.classList.contains('tr1'));document.getElementById('addSession').onclick=()=>sessionForm(currentClass);
+document.getElementById('editClass').onclick=()=>classForm(currentClass);document.getElementById('editTeacher').onclick=()=>teacherForm(course(currentClass).teacherId);document.getElementById('deleteClass').onclick=deleteClass;
+document.getElementById('backBtn').onclick=()=>{currentClass=null;showView('home');renderHome()};
+document.getElementById('classSearch').oninput=renderClasses;const _sb=document.getElementById('sidebar');
+function setMenu(on){_sb.classList.toggle('open',on);document.body.classList.toggle('menu-open',on)}
+document.getElementById('menu').onclick=e=>{e.stopPropagation();setMenu(!_sb.classList.contains('open'))};
+document.getElementById('sideOverlay').onclick=()=>setMenu(false);
+document.getElementById('sideClose').onclick=()=>setMenu(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+document.addEventListener('click',e=>{if(_sb.classList.contains('open')&&!_sb.contains(e.target)&&!e.target.closest('#modalWrap'))setMenu(false)});
+let _tx=null;_sb.addEventListener('touchstart',e=>{_tx=e.touches[0].clientX},{passive:true});_sb.addEventListener('touchend',e=>{if(_tx!==null&&e.changedTouches[0].clientX-_tx>60)setMenu(false);_tx=null},{passive:true});
+window.addEventListener('resize',()=>{if(innerWidth>950)setMenu(false)});
+document.getElementById('sideAddCourse').onclick=()=>{classForm();setMenu(false)};
+document.getElementById('sideQuickCreate').onclick=()=>{quickCreateForm();setMenu(false)};
+document.getElementById('sideSearch').oninput=e=>{const q=e.target.value.trim().toLocaleLowerCase('fa');document.querySelectorAll('#sidebar .navbtn').forEach(b=>{b.style.display=(!q||b.textContent.toLocaleLowerCase('fa').includes(q))?'':'none'});const label=document.querySelector('.side-teacher-label');if(label)label.style.display=(!q||[...document.querySelectorAll('#sideTeachers .navbtn')].some(b=>b.style.display!=='none'))?'':'none'};
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.getElementById('sideSearch').focus()}if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='n'){e.preventDefault();quickCreateForm()}if(e.key==='Escape'){setMenu(false)}});
+
+document.getElementById('closeModal').onclick=document.getElementById('cancelModal').onclick=()=>document.getElementById('modalWrap').classList.remove('open');
+document.getElementById('modalWrap').onclick=e=>{if(e.target.id==='modalWrap')e.currentTarget.classList.remove('open')};
+document.getElementById('modalForm').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target).entries());modalAction?.(d);document.getElementById('modalWrap').classList.remove('open')};
+document.getElementById('themeToggle').onclick=()=>{localStorage.setItem('academy_theme',document.body.classList.contains('dark')?'light':'dark');applyTheme()};applyTheme();document.getElementById('printBtn').onclick=()=>window.print();
+document.getElementById('exportBtn').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(FULL,null,2)],{type:'application/json'}));a.href=u;a.download='academy-backup.json';a.click();URL.revokeObjectURL(u);toast('فایل پشتیبان آماده شد')};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.teachers)||!Array.isArray(d.classes))throw 0;if(confirm('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟')){normalizeFull(d);persist();toast('بازیابی انجام شد')}}catch(err){toast('فایل پشتیبان معتبر نیست')}e.target.value=''};
+renderAll();
+</script></body></html>
